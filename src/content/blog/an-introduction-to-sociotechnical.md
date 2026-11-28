@@ -45,13 +45,13 @@ Flexibility in job roles and capabilities will allow for ‘cross-functional col
 
 #### - User Involvement in Design
 
-The understanding that engaging employees in designing and implementing changes to their work, and more widely the organisation, will ensure that any solutions align with their needs, reducing their resistance to change and an improvement of their buy-in.
+The understanding that engaging employees in designing and implementing changes to their work, and more widely the organisation, will ensure that any solutions meet their needs, reducing their resistance to change and an improvement of their buy-in.
 
 ---
 
 ### Application of STS Theory to an Organisation
 
-So, how can we apply sociotechnical thinking to an organisation to improve its functionality, enhance the way people work, and positively influence how they feel about their roles? As we’ve covered, STS provides a framework for approaching various aspects of organisational change so let’s explore some of these different aspects:
+So, how can we apply sociotechnical thinking to an organisation to improve its functionality, improve the way people work, and positively influence how they feel about their roles? As we’ve covered, STS provides a framework for approaching various aspects of organisational change so let’s explore some of these different aspects:
 
 #### - Implementation of New Technologies
 
@@ -75,11 +75,11 @@ There are, of course, many other elements of organisational change and operation
 
 ### Organisational Sustainability and its Sub Elements
 
-Organisational sustainability is a concept encompassing multiple dimensions. An STS approach spotlights sustainability by focussing on its parts, how they interact with one another and how they engage with the external environment. I think this is particularly interesting because it shows how creating systems that are not only effective, but also sustainable in the long term, can significantly enhance organisational performance and benefit its members. We will cover the aspects that organisational sustainability comprises: Environmental, Economic / Financial, Social, Technical, Information Systems Security.
+Organisational sustainability is a concept encompassing multiple dimensions. An STS approach spotlights sustainability by focussing on its parts, how they interact with one another and how they engage with the external environment. I think this is particularly interesting because it shows how creating systems that are not only effective, but also sustainable in the long term, can significantly improve organisational performance and benefit its members. We will cover the aspects that organisational sustainability comprises: Environmental, Economic / Financial, Social, Technical, Information Systems Security.
 
 #### - Environmental Sustainability
 
-Environmental sustainability focuses on how organisational practices impact natural resources and can align with ‘green’ initiatives (those that are viewed as environmentally friendly). This involves evaluating work processes to understand their environmental impact, such as the use of sustainable materials or waste management/limitation practices. Organisations must consider the entire lifecycle of their materials, from sourcing to disposal, to create greener work practices.
+Environmental sustainability focuses on how organisational practices impact natural resources and can support ‘green’ initiatives (those that are viewed as environmentally friendly). This involves evaluating work processes to understand their environmental impact, such as the use of sustainable materials or waste management/limitation practices. Organisations must consider the entire lifecycle of their materials, from sourcing to disposal, to create greener work practices.
 
 #### - Economic / Financial Sustainability
 
@@ -87,7 +87,7 @@ Economic sustainability ensures that work practices remain financially viable an
 
 #### - Social Sustainability
 
-Social sustainability addresses fairness, equity, and employee well-being within practices. It ensures that responsibilities are distributed justly and that employees feel valued and supported in their roles. Promoting health, loyalty, and engagement (a strong positive culture) is crucial for fostering a productive and motivated workforce. How people feel at (and about) their work greatly impacts their ability to complete it. For example, companies can implement training programs to upskill staff, or support systems that illustrate the value individuals have to the organisation. Individual’s perception of their worth to their organisation (and their peers) is key here.
+Social sustainability addresses fairness, equity, and employee well-being within practices. It ensures that responsibilities are distributed justly and that employees feel valued and supported in their roles. Promoting health, loyalty, and engagement (a strong positive culture) is essential for building a productive, motivated workforce. How people feel at (and about) their work greatly impacts their ability to complete it. For example, companies can implement training programs to upskill staff, or support systems that illustrate the value individuals have to the organisation. Individual’s perception of their worth to their organisation (and their peers) matters most here.
 
 #### - Technical Sustainability
 
@@ -95,7 +95,7 @@ Technical sustainability examines how technology integrates with and supports wo
 
 #### - Information Systems Sustainability
 
-Information Systems (IS) sustainability focuses on integrating security practices into work routines. This encompasses both technical and human systems, including physical safety in the workplace and the cybersecurity of your data, for example. Any measures implemented should align with actual work requirements, whilst ensuring that they do not conflict with productivity or employee workflows. For example, organisations must design IS Security practices that address specific business needs, such as protecting sensitive information or ensuring physical safety, while avoiding generic solutions that may disrupt current processes. Embedding safe and secure practices into the culture of the organisation means that assets are safeguarded, and (perhaps more importantly) trust is maintained amongst members.
+Information Systems (IS) sustainability focuses on integrating security practices into work routines. This encompasses both technical and human systems, including physical safety in the workplace and the cybersecurity of your data, for example. Any measures implemented should match actual work requirements, whilst ensuring that they do not conflict with productivity or employee workflows. For example, organisations must design IS Security practices that address specific business needs, such as protecting sensitive information or ensuring physical safety, while avoiding generic solutions that may disrupt current processes. Embedding safe and secure practices into the culture of the organisation means that assets are safeguarded, and (perhaps more importantly) trust is maintained amongst members.
 
 There are still more factors to consider when addressing an organisation’s sustainability, for example, knowledge management and intellectual sustainability. These are just the primary factors to assess to gather a general overview of the sustainability of an organisation.
 
@@ -113,7 +113,7 @@ This paper demonstrates how STS theory can be applied practically, its benefits 
 
 ### Challenges in Applying STS
 
-There are, of course, some difficulties and problems with applying STS theory to organisations that must be considered. Kerr and Kent (2021) highlight several key issues in their article, including the following:
+There are, of course, some difficulties and problems with applying STS theory to organisations that must be considered. Kerr and Kent (2021) point out several main issues in their article, including the following:
 
 #### - Diverse Stakeholder Expectations
 
@@ -131,9 +131,9 @@ There are, of course, some difficulties and problems with applying STS theory to
 
 **Challenge**: Sociotechnical systems exist within broader cultural and social frameworks that influence user expectations (think back to OST). Misalignment with these contexts can lead to dysfunction.
 
-**Implication**: Organisations must align their systems with the realities, cultural and social, of their environment and address unmet needs.
+**Implication**: Organisations must fit their systems to the realities, cultural and social, of their environment and address unmet needs.
 
-Fundamentally, applying STS theory to organisations requires an understanding of the interplay between the social, technical, and contextual factors. While these challenges may seem large, STS offers a framework that addresses them through iterative design, collaboration and aligning internal with external systems. Success (through STS) is contingent on designing flexible systems, fostering open communication among stakeholders and embracing iterative approaches to balance competing expectations and values.
+Fundamentally, applying STS theory to organisations requires an understanding of how the social, technical, and contextual factors affect each other. While these challenges may seem large, STS offers a framework that addresses them through iterative design, collaboration and matching internal systems to external ones. Success (through STS) is contingent on designing flexible systems, encouraging open communication among stakeholders and embracing iterative approaches to balance competing expectations and values.
 
 There are more issues and challenges with STS theory addressed in this paper, so I recommend people read it to understand more broadly the challenges and implications of them to organisations.
 
@@ -141,7 +141,7 @@ There are more issues and challenges with STS theory addressed in this paper, so
 
 ### Conclusion
 
-STS theory provides principles for addressing challenges and capitalising on opportunities, from fostering sustainability to managing transformative technologies like AI. However, applying this approach requires an understanding of the unique cultural, social, and technical contexts of an organisation.
+STS theory provides principles for addressing challenges and capitalising on opportunities, from building sustainability to managing transformative technologies like AI. However, applying this approach requires an understanding of the unique cultural, social, and technical contexts of an organisation.
 
 The outline I’ve attempted to provide in this article is just to serve as an introduction, sociotechnical thinking is an evolving field, and its relevance will only grow as organisations face increasingly complex challenges. There is plenty more to read about STS theory and I recommend people to do so.
 
