@@ -6,6 +6,9 @@ import FormattedDate from '../components/FormattedDate.astro';
 import PostList from '../components/PostList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
+import { personSchema, websiteSchema } from '../lib/person';
+
+const person = await personSchema();
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -20,7 +23,7 @@ const firstImagePath = latest.body?.match(/!\[[^\]]*\]\(\.\.\/\.\.\/assets\/([^)
 const cardImage = latest.data.heroImage ?? (firstImagePath ? images[`../assets/${firstImagePath}`]?.default : undefined);
 ---
 
-<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={[websiteSchema, person]}>
 	<section class="intro" data-link-location="home_intro">
 		<h1>I write about people, culture, and how organisations change.</h1>
 		<p>

@@ -4,11 +4,35 @@ import portrait from '../assets/portrait.jpg';
 import { LINKEDIN_URL, SITE_TITLE } from '../consts';
 import { experience } from '../data/experience';
 import Base from '../layouts/Base.astro';
+import { ACCU_TALK_URL, personSchema, SITE_ORIGIN, websiteSchema } from '../lib/person';
+
+const person = await personSchema();
 ---
 
 <Base
 	title={`About | ${SITE_TITLE}`}
 	description="William Woods: Senior Analyst writing on people, culture and organisational change in defence and security."
+	jsonLd={[
+		websiteSchema,
+		person,
+		{
+			'@type': 'ProfilePage',
+			'@id': `${SITE_ORIGIN}/about/#page`,
+			url: `${SITE_ORIGIN}/about/`,
+			mainEntity: { '@id': person['@id'] },
+			isPartOf: { '@id': websiteSchema['@id'] },
+		},
+		{
+			'@type': 'VideoObject',
+			name: 'Work-Work Balance: Organisational Culture Matters (ACCU 2024)',
+			description: 'Talk by William Woods at the ACCU 2024 conference on why organisational culture matters.',
+			embedUrl: 'https://www.youtube.com/embed/eJv0touFMgg',
+			contentUrl: ACCU_TALK_URL,
+			thumbnailUrl: 'https://i.ytimg.com/vi/eJv0touFMgg/hqdefault.jpg',
+			uploadDate: '2024-04',
+			actor: { '@id': person['@id'] },
+		},
+	]}
 >
 	<div class="about">
 		<div class="side">
@@ -47,7 +71,7 @@ import Base from '../layouts/Base.astro';
 				<p>
 					What interests me most is where technology, people and organisational change meet. I led a
 					consulting project with the Defence School of Intelligence, and I've presented research on
-					organisational culture at the <a href="https://lnkd.in/etVia-XS">ACCU Conference</a>. That's
+					organisational culture at the <a href={ACCU_TALK_URL}>ACCU Conference</a>. That's
 					the thread running through my writing here: what makes transformation stick, especially in
 					defence and security, amid geopolitics and procurement.
 				</p>
@@ -60,6 +84,19 @@ import Base from '../layouts/Base.astro';
 					You can reach me at <a href="mailto:hello@wgwoods.co.uk">hello@wgwoods.co.uk</a> or on <a href={LINKEDIN_URL}>LinkedIn</a>.
 				</p>
 			</div>
+
+			<section class="speaking" aria-labelledby="speaking-heading" data-link-location="about_speaking">
+				<h2 id="speaking-heading">Speaking</h2>
+				<a class="talk" href={ACCU_TALK_URL}>
+					<span class="talk-play" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
+					</span>
+					<span>
+						<span class="talk-title">Work-Work Balance: Organisational Culture Matters</span>
+						<span class="meta">ACCU 2024 · April 2024 · Watch on YouTube</span>
+					</span>
+				</a>
+			</section>
 
 			<section class="experience" aria-labelledby="experience-heading" data-link-location="about_experience">
 				<h2 id="experience-heading">Experience</h2>
@@ -154,6 +191,52 @@ import Base from '../layouts/Base.astro';
 		color: #0f172a;
 		filter: brightness(1.08);
 		transform: translateY(-1px);
+	}
+	.speaking {
+		margin-top: var(--space-16, 4rem);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--rule);
+	}
+	.speaking h2 {
+		margin-bottom: var(--space-4);
+	}
+	.talk {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+		padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		background: var(--surface);
+		text-decoration: none;
+		color: var(--ink);
+		transition: border-color 150ms var(--ease-out);
+	}
+	.talk:hover {
+		border-color: var(--gold);
+		color: var(--ink);
+	}
+	.talk-play {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		background: var(--gold);
+		color: #0f172a;
+	}
+	.talk-title {
+		display: block;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--step-1);
+		line-height: 1.3;
+	}
+	.talk .meta {
+		display: block;
+		margin-top: var(--space-1);
+		color: var(--ink-soft);
 	}
 	.experience {
 		margin-top: var(--space-16, 4rem);

@@ -2,6 +2,7 @@
 title: 'Building the Aircraft That Builds the Supply Chain'
 description: 'What Project Edgewing is, and why the SME onboarding process is the bit that actually matters.'
 pubDate: '2026-08-06'
+topics: [defence, change]
 originalUrl: 'https://wgw0.substack.com/p/building-the-aircraft-that-builds'
 ---
 

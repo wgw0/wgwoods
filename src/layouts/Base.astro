@@ -12,8 +12,10 @@ interface Props {
 	ogImage?: string;
 	pageType?: string; // dataLayer page_type; defaults from the URL
 	pageData?: Partial<PageData>; // extra dataLayer page fields, e.g. article details
+	article?: { published: Date; modified?: Date; tags?: string[] };
+	jsonLd?: Record<string, unknown>[];
 }
-const { title, description, noindex, ogImage, pageType, pageData } = Astro.props;
+const { title, description, noindex, ogImage, pageType, pageData, article, jsonLd } = Astro.props;
 
 // page_type for the dataLayer, worked out from the path unless the page sets one.
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -22,7 +24,7 @@ const inferredType =
 const type = pageType ?? inferredType;
 const page: PageData = {
 	page_type: type,
-	content_group: type === 'blog_post' || type === 'blog_index' ? 'writing' : type === 'home' ? 'home' : 'site',
+	content_group: type === 'blog_post' || type === 'blog_index' || type === 'topic' ? 'writing' : type === 'home' ? 'home' : 'site',
 	...pageData,
 };
 const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;
@@ -33,7 +35,7 @@ const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;
 	<head>
 		<meta charset="utf-8" />
 		<Analytics page={page} />
-		<BaseHead title={title} description={description} ogImage={ogImage} />
+		<BaseHead title={title} description={description} ogImage={ogImage} article={article} jsonLd={jsonLd} />
 		{noindex && <meta name="robots" content="noindex" />}
 	</head>
 	<body>

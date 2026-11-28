@@ -4,6 +4,7 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import PostList from '../../components/PostList.astro';
 import { LINKEDIN_URL, SITE_TITLE } from '../../consts';
 import { linkedinPosts } from '../../data/linkedin';
+import { topics, topicSlugs } from '../../data/topics';
 import Base from '../../layouts/Base.astro';
 
 const posts = (await getCollection('blog')).sort(
@@ -16,6 +17,10 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 <Base title={`Writing | ${SITE_TITLE}`} description="Everything I've written, newest first.">
 	<h1>Writing</h1>
 	<p class="lede">Everything I've written, newest first.</p>
+	<nav class="topic-nav" aria-label="Topics">
+		<span class="meta">Browse by topic</span>
+		{topicSlugs.map((t) => <a href={`/blog/topics/${t}/`}>{topics[t].name}</a>)}
+	</nav>
 	{
 		years.map((year) => (
 			<section aria-labelledby={`y${year}`}>
@@ -57,6 +62,32 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 		margin-top: var(--space-4);
 		color: var(--ink-soft);
 		font-size: var(--step-1);
+	}
+	.topic-nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-top: var(--space-6);
+	}
+	.topic-nav .meta {
+		color: var(--ink-soft);
+		margin-right: var(--space-1);
+	}
+	.topic-nav a {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--accent);
+		padding: 0.3em 0.8em;
+		border: 1px solid var(--gold);
+		border-radius: 999px;
+	}
+	.topic-nav a:hover {
+		background: var(--gold);
+		color: #0f172a;
 	}
 	section {
 		margin-top: var(--space-12);

@@ -2,6 +2,7 @@
 title: 'What Is a Sociotechnical System? An Introduction to STS Theory'
 description: 'What a sociotechnical system is, where STS theory came from, its core principles, and how to apply it when an organisation changes its technology or structure.'
 pubDate: '2026-07-27'
+topics: [change]
 originalUrl: 'https://wgw0.substack.com/p/an-introduction-to-sociotechnical'
 ---
 

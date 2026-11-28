@@ -2,6 +2,7 @@
 title: 'Why does it take a year to join the RAF?'
 description: 'Recruitment is a pipeline, and nobody can yet see the whole of it'
 pubDate: '2026-12-06'
+topics: [defence, change]
 ---
 
 Picture applying for a job in September and being told you'll start the following September. Most people would take another offer in the meantime. For someone joining the Royal Air Force as a regular recruit, that is close to the typical experience.

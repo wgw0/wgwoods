@@ -1,7 +1,8 @@
 ---
-title: 'Organisational Culture - Understanding its impact'
+title: 'Organisational Culture: Understanding its impact'
 description: 'The shared values, beliefs, norms and behaviours that shape how people in an organisation work together, and why they matter.'
 pubDate: '2026-07-27'
+topics: [change]
 originalUrl: 'https://wgw0.substack.com/p/organisational-culture-understanding'
 ---
 

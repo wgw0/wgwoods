@@ -1,7 +1,8 @@
 ---
-title: 'The Pickaxe Mountain Problem - Would a US nuclear strike on Iran change Russia or China''s calculations?'
-description: 'What is the question actually asking?'
+title: 'The Pickaxe Mountain Problem: Would a US nuclear strike on Iran change Russia or China''s calculations?'
+description: 'Why a US nuclear strike on Iran would change little about what Russia or China can do, and a lot about the precedent it sets.'
 pubDate: '2026-07-27'
+topics: [defence]
 originalUrl: 'https://wgw0.substack.com/p/the-pickaxe-mountain-problem'
 ---
 

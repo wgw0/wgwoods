@@ -39,7 +39,7 @@ No consent banner: GA4 sets cookies on first load. Add Consent Mode v2 and a ban
 
 | Key | Values |
 |---|---|
-| `page_type` | `home`, `blog_index`, `blog_post`, `about`, `projects`, `qr`, `not_found`, `tool` |
+| `page_type` | `home`, `blog_index`, `blog_post`, `topic`, `about`, `projects`, `qr`, `not_found`, `tool` |
 | `content_group` | `home`, `writing`, `site`, `tools` |
 | `article_id` | Post slug (blog posts only) |
 | `article_title` | Post title (blog posts only; not sent to GA4, which has `page_title`) |
@@ -84,8 +84,8 @@ a value from one event can't carry over into the next.
 | `subscribe_interaction` | Visitor clicks into the Substack embed | `link_location` |
 
 `link_location` comes from the nearest `data-link-location` attribute (`header`, `footer`,
-`home_intro`, `home_latest`, `home_more`, `post_list`, `article_body`, `article_origin`, `article_footer`,
-`about_bio`, `about_cta`, `about_experience`, `qr_page`), falling back to `header`, `footer` or `body`. Add the
+`home_intro`, `home_latest`, `home_more`, `post_list`, `article_body`, `article_origin`, `article_author`, `article_footer`,
+`about_bio`, `about_cta`, `about_speaking`, `about_experience`, `qr_page`), falling back to `header`, `footer` or `body`. Add the
 attribute to new sections to label their links.
 
 GA4 enhanced measurement still runs on top (page views, scrolls, outbound clicks, file downloads etc.).

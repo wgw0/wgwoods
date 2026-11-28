@@ -2,6 +2,7 @@
 title: 'The MoD''s Strategic Suppliers, Explained'
 description: 'Babcock, Thales, Leidos, BAE Systems and KBR aren''t the MoD''s biggest suppliers by spend, so why are they on this list?'
 pubDate: '2026-07-31'
+topics: [defence]
 originalUrl: 'https://wgw0.substack.com/p/who-are-the-top-mod-suppliers-and'
 ---
 

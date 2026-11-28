@@ -1,0 +1,87 @@
+---
+// "About the author" box at the end of every post.
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import { LINKEDIN_URL } from '../consts';
+---
+
+<aside class="author" aria-labelledby="author-heading" data-link-location="article_author">
+	<Image class="photo" src={portrait} alt="" widths={[96, 192]} sizes="96px" quality={90} />
+	<div>
+		<p class="kicker">About the author</p>
+		<h2 id="author-heading"><a href="/about/">William Woods</a></h2>
+		<p>
+			Senior Analyst writing on people, culture and how organisations change, with a focus on
+			defence and security.
+		</p>
+		<p class="links">
+			<a href="/about/">More about me</a>
+			<span aria-hidden="true">·</span>
+			<a href={LINKEDIN_URL}>Connect on LinkedIn</a>
+		</p>
+		<p class="disclaimer">Views are my own and don't represent any employer or client.</p>
+	</div>
+</aside>
+
+<style>
+	.author {
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+		gap: var(--space-6);
+		align-items: start;
+		margin-top: var(--space-12);
+		padding: var(--space-6);
+		border: 1px solid var(--rule);
+		border-top: 2px solid var(--gold);
+		border-radius: 8px;
+		background: var(--surface);
+	}
+	.photo {
+		width: 6rem;
+		height: 6rem;
+		object-fit: cover;
+		object-position: center 30%;
+		border-radius: 50%;
+		border: 1px solid var(--gold);
+		padding: 3px;
+		background: var(--canvas);
+	}
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+	}
+	h2 {
+		margin-top: var(--space-1);
+		font-size: var(--step-2);
+	}
+	h2 a {
+		text-decoration: none;
+		color: var(--ink);
+	}
+	h2 a:hover {
+		color: var(--accent);
+	}
+	p {
+		margin-top: var(--space-2);
+		color: var(--ink-soft);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		font-size: var(--step--1);
+	}
+	.disclaimer {
+		margin-top: var(--space-3);
+		font-size: var(--step--2);
+		font-style: italic;
+	}
+	@media (max-width: 30rem) {
+		.author {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

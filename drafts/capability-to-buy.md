@@ -2,6 +2,7 @@
 title: 'You can''t buy capability without the capability to buy'
 description: 'The MoD plans to spend far more on equipment. The NAO found the people who buy it are already stretched, and that cost targets are changing who does the work'
 pubDate: '2026-12-09'
+topics: [defence, change]
 ---
 
 Picture a household that decides to double its renovation budget. A new kitchen and a loft conversion. In the same month it lets go of the person who manages the builders: the one who writes the brief, compares the quotes, chases the plasterer and notices when the joists are the wrong size. The money is there. There's just nobody left to turn it into a house.

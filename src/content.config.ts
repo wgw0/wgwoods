@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { topicSlugs } from './data/topics';
 
 const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
@@ -16,6 +17,8 @@ const blog = defineCollection({
 			heroImage: z.optional(image()),
 			// Link to the original post, for posts brought over from Substack
 			originalUrl: z.string().url().optional(),
+			// Topic slugs from src/data/topics.ts
+			topics: z.array(z.enum(topicSlugs)).default([]),
 		}),
 });
 
