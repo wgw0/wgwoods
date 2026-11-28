@@ -15,12 +15,21 @@ import Base from '../layouts/Base.astro';
 			class="portrait"
 			src={portrait}
 			alt="William Woods"
-			widths={[400, 800]}
+			widths={[320, 480, 640]}
 			sizes="(max-width: 52rem) 60vw, 10rem"
+			quality={90}
 			loading="eager"
 		/>
 		<div>
 			<h1>About</h1>
+			<p class="connect" data-link-location="about_cta">
+				<a class="linkedin" href={LINKEDIN_URL}>
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+						<path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/>
+					</svg>
+					Connect on LinkedIn
+				</a>
+			</p>
 			<div class="prose" data-link-location="about_bio">
 				<p>
 					I'm William Woods, a Senior Analyst. I support organisations through technology,
@@ -103,6 +112,27 @@ import Base from '../layouts/Base.astro';
 	}
 	.prose {
 		margin-top: var(--space-6);
+	}
+	.connect {
+		margin-top: var(--space-4);
+	}
+	.linkedin {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2) var(--space-6);
+		border-radius: 999px;
+		background: var(--gold);
+		color: #0f172a; /* navy on gold in both themes */
+		font-weight: 600;
+		font-size: var(--step--1);
+		text-decoration: none;
+		transition: filter 150ms var(--ease-out), transform 150ms var(--ease-out);
+	}
+	.linkedin:hover {
+		color: #0f172a;
+		filter: brightness(1.08);
+		transform: translateY(-1px);
 	}
 	.experience {
 		margin-top: var(--space-16, 4rem);

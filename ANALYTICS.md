@@ -85,7 +85,7 @@ a value from one event can't carry over into the next.
 
 `link_location` comes from the nearest `data-link-location` attribute (`header`, `footer`,
 `home_intro`, `home_latest`, `home_more`, `post_list`, `article_body`, `article_origin`, `article_footer`,
-`about_bio`, `about_experience`, `qr_page`), falling back to `header`, `footer` or `body`. Add the
+`about_bio`, `about_cta`, `about_experience`, `qr_page`), falling back to `header`, `footer` or `body`. Add the
 attribute to new sections to label their links.
 
 GA4 enhanced measurement still runs on top (page views, scrolls, outbound clicks, file downloads etc.).
