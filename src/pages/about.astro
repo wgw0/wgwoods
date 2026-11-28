@@ -117,12 +117,12 @@ const person = await personSchema();
 												{role.start} – {role.end ?? 'Present'}
 											</p>
 										</div>
-										{role.points && (
-											<ul class="points">
-												{role.points.map((point) => (
-													<li>{point}</li>
+										{role.summary && (
+											<div class="summary">
+												{role.summary.map((para) => (
+													<p>{para}</p>
 												))}
-											</ul>
+											</div>
 										)}
 									</li>
 								))}
@@ -314,16 +314,12 @@ const person = await personSchema();
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
-	.points {
-		margin: var(--space-3) 0 0;
-		padding-left: 1.1em;
+	.summary {
+		margin-top: var(--space-3);
 		max-width: var(--measure);
 		color: var(--ink-soft);
 		display: grid;
-		gap: var(--space-2);
-	}
-	.points li::marker {
-		color: var(--gold);
+		gap: var(--space-3);
 	}
 	@media (min-width: 52rem) {
 		.about {

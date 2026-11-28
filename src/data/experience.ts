@@ -2,14 +2,14 @@
 // Add a job by copying an employer block; add a promotion by adding a role at the top of `roles`.
 //   start / end: 'Mon YYYY'; leave `end` out for a current role
 //   org:         optional line under the role title (e.g. the client)
-//   points:      optional bullet points for the role
+//   summary:     optional short paragraphs about the role, written as prose rather than CV bullets
 
 export type Role = {
 	title: string;
 	org?: string;
 	start: string;
 	end?: string;
-	points?: string[];
+	summary?: string[];
 };
 
 export type Employer = {
@@ -28,13 +28,9 @@ export const experience: Employer[] = [
 			{
 				title: 'Senior Analyst',
 				start: 'Jun 2026',
-				points: [
-					'Supporting advisory and analytical projects across client engagements spanning retail, healthcare, sport and non-profit sectors.',
-					'Designing and implementing analytics frameworks using Google and Adobe platforms across client-side and server-side environments, enabling reliable measurement of behaviour and platform performance.',
-					'Working with client stakeholders to improve reporting, performance visibility and decision-making across commercial and operational teams, supporting the management of multi-million pound advertising budgets.',
-					'Developing forecasting and planning models to support budgeting, resource allocation and scenario planning in complex operational environments.',
-					'Acting as a link between technical delivery teams and business stakeholders, translating organisational objectives into practical implementation approaches and project outcomes.',
-					'Managing varied analytics, implementation and advisory projects embedded within client environments, balancing stakeholder expectations, technical requirements and changing business needs.',
+				summary: [
+					'I work on analytics and advisory projects for clients in retail, healthcare, sport and the non-profit sector. Much of it is setting up measurement on Google and Adobe platforms, both on websites and on servers, so clients can trust what their data tells them about customer behaviour and how their platforms perform.',
+					'The rest is helping commercial and operational teams use that data. I build the reporting, forecasting and planning models behind budgets, resourcing and scenario planning, including for advertising budgets worth millions of pounds. I usually work embedded with the client, translating between their business teams and our technical delivery team and keeping projects on course as requirements change.',
 				],
 			},
 			{
@@ -53,22 +49,18 @@ export const experience: Employer[] = [
 				org: 'Defence Intelligence Training Group',
 				start: 'Sep 2023',
 				end: 'Dec 2023',
-				points: [
-					'Led a team of six to advise the Defence School of Intelligence, coordinating research, workshops and analysis to address a defined organisational challenge.',
-					'Conducted discovery with MoD personnel, civil servants and contractors to gather contextual insights and validate the problem statement.',
-					'Assessed implementation considerations including risks, dependencies and adoption factors to support practical delivery.',
-					'Delivered a report outlining the proposed solution, implementation approach and supporting rationale, including benefits, risks and adoption considerations.',
+				summary: [
+					'I led a team of six advising the Defence School of Intelligence on a specific organisational problem. We ran discovery interviews and workshops with MoD personnel, civil servants and contractors to check we had understood the problem properly before trying to solve it.',
+					'Our final report set out a solution and how to put it in place, including the risks, the dependencies and what it would take for people to actually adopt it.',
 				],
 			},
 			{
 				title: 'Business Systems Analysis Project – Ophthalmic Manufacturing Company',
 				start: 'Jan 2023',
 				end: 'Jun 2023',
-				points: [
-					'Engaged with a Director at a manufacturing company to produce a report on their operating model, combining qualitative data and process mapping to highlight organisational bottlenecks.',
-					'Conducted business analysis and operational assessments, applying SWOT and workflow analysis to evaluate efficiency and alignment with company objectives.',
-					'Identified operational inefficiencies such as delays in procurement approvals, and proposed evidence-based solutions to improve turnaround times.',
-					'Delivered findings in a final report and presentation to leadership, highlighting operational inefficiencies and recommended solutions.',
+				summary: [
+					'I worked with a director at an ophthalmic manufacturer to review how the company operated. Using qualitative research, process mapping, SWOT and workflow analysis, I looked for where work got stuck and how well day-to-day operations matched what the company was trying to achieve.',
+					'Delays in procurement approvals were one example, slowing turnaround times. I presented the findings and recommended fixes to the leadership team in a final report.',
 				],
 			},
 		],
