@@ -14,9 +14,8 @@ const posts = (await getCollection('blog')).sort(
 const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
 ---
 
-<Base title={`Writing | ${SITE_TITLE}`} description="Everything I've written, newest first.">
+<Base title={`Writing | ${SITE_TITLE}`} description="Writing by William Woods on change and transformation, and defence.">
 	<h1>Writing</h1>
-	<p class="lede">Everything I've written, newest first.</p>
 	<nav class="topic-nav" aria-label="Topics">
 		<span class="meta">Browse by topic</span>
 		{topicSlugs.map((t) => <a href={`/blog/topics/${t}/`}>{topics[t].name}</a>)}
@@ -58,11 +57,6 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 </Base>
 
 <style>
-	.lede {
-		margin-top: var(--space-4);
-		color: var(--ink-soft);
-		font-size: var(--step-1);
-	}
 	.topic-nav {
 		display: flex;
 		flex-wrap: wrap;
