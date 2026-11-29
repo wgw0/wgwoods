@@ -14,6 +14,8 @@ faq:
     a: 'Send a short message with one clear request: say you are a student working on an MoD problem through Hacking for MoD, explain why you picked them, and ask for 20 minutes. Offer to send the questions in advance, follow up once if you hear nothing, and afterwards ask who else you should speak to.'
   - q: 'What makes a good MVP for H4MoD?'
     a: 'One that is objective, effective and realistic. You should be able to explain how you got to it, your problem sponsor should agree the logic holds up, and it should be something the organisation could actually adopt. It does not have to be big: properly validating a problem so it can be escalated can be a good MVP if the evidence behind it is solid.'
+  - q: 'Does our H4MoD solution have to be a technology?'
+    a: 'No, and often it should not be. Many MoD problems come down to unclear ownership, unnecessary process steps, missing guidance or rules people work around. Fixing those can be cheaper, faster and easier to adopt than new software. Use technology when the evidence points to it, and be ready to explain why a non-technical fix would not work.'
   - q: 'Should we build the software for our problem sponsor?'
     a: 'No. You are proposing a minimum viable product, not delivering one. Set out the requirements and the reasons behind them for each stakeholder, and leave the building to the people who will own it.'
   - q: 'How do we get our solution implemented after the module ends?'
@@ -134,7 +136,7 @@ In practice that means going back to your stakeholders with each version of your
 
 **Don't jump to conclusions.** You may already have an idea of the answer. Look at how you got there. If you can't explain the logic clearly, nobody else will follow it either. Walk your sponsor through your reasoning and check that they agree and that the facts hold up.
 
-**Check you aren't being too tech-minded.** Technology isn't always the answer. A useful test: if you had studied geology instead of computing, how would you approach this problem? Would your lecturer or a manager in the organisation reach the same solution as you? Probably not, so ask yourself what they would be thinking about that you aren't.
+**Check you aren't being too tech-minded.** See the next section. It's common enough to deserve one of its own.
 
 **Be realistic.** I've seen teams propose solutions costing millions, such as replacing an entire technology estate. Don't do this. Keep the solution aimed at the problem, and don't let it grow. If you have to shrink the scope of the problem to keep it achievable, do that.
 
@@ -145,6 +147,29 @@ In practice that means going back to your stakeholders with each version of your
 **Don't offer to code it.** You are proposing a minimum viable product, not delivering a product. Set out the requirements and the reasons for them for each stakeholder.
 
 You'll defend your solution, and how you got to it, many times. Be prepared to back yourself.
+
+## Don't assume technology is the answer
+
+This is the mistake I saw most often, and it isn't only computing students who make it. Faced with a messy problem, it's tempting to reach for a new app, a new system or an AI tool and call that the solution. Sometimes it is. Much more often the problem is about people, process or ownership, and new technology on top of that just gives you the same problem in a new system.
+
+A few signs you might be heading that way:
+
+- You had a technical idea in the first couple of weeks, and every interview since has somehow confirmed it.
+- Your problem statement names a product: "the unit needs an app to...". That's a solution, not a problem.
+- You can describe what the system does, but not who will own it, pay for it, maintain it or get people to use it.
+- The organisation already has software that could do the job, and nobody has asked why it isn't being used.
+
+Before settling on technology, check whether one of these would fix the problem instead, or at least most of it:
+
+- **Clear ownership.** Many problems exist because nobody is responsible for them. Naming a role that owns the process can do more than any system.
+- **Changing or removing a step.** Duplicated work and approvals that add nothing are process problems. Mapping the process and taking steps out is cheap and quick.
+- **Better guidance or training.** If people are doing something inconsistently, find out whether they know what they're supposed to do.
+- **Joining up what already exists.** Using tools the organisation already has avoids new procurement, security approval and support costs, which in the MoD can take longer than your whole module.
+- **Policy or incentives.** If people are working around a rule, the rule may be the problem.
+
+My own team's solution did involve software, but we built it from tools the organisation already had, at no extra cost. Most of the value came from finding out what was really going wrong and making sure someone would own the fix. The technical part was the smallest bit.
+
+Two tests help. First, imagine you'd studied geology, history or nursing instead: how would you approach the problem? Second, ask whether your lecturer or a manager in the organisation would reach the same solution as you. If they probably wouldn't, work out what they'd be thinking about that you aren't. If technology still comes out as the answer after that, you'll be able to explain why, and your report will be stronger for it.
 
 ## Getting buy-in so it gets implemented
 
@@ -191,7 +216,7 @@ There's no syllabus to memorise for this module. What you get out of it is pract
 - Log every interview: who, when, what about, and who they referred you to.
 - Go back to stakeholders with each new version of your idea.
 - Frame the problem as a problem, not as "X needs Y".
-- Check your solution isn't just the technical answer you started with.
+- Check whether ownership, process, guidance or existing tools would fix it before proposing new technology.
 - Keep the MVP realistic and resist scope creep.
 - Don't offer to build the software.
 - Find the role that would own the solution, and get them on side early.
