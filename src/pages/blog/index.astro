@@ -35,7 +35,10 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 	}
 
 	<section class="guides" id="guides" aria-labelledby="guides-heading" data-link-location="post_list">
-		<h2 id="guides-heading">Guides</h2>
+		<div class="guides-head">
+			<h2 id="guides-heading">Guides</h2>
+			<a href="/guides/">All guides</a>
+		</div>
 		<ul>
 			{
 				guides.map((g) => (
@@ -77,6 +80,15 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 <style>
 	.guides {
 		margin-top: var(--space-16);
+	}
+	.guides-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+	.guides-head a {
+		font-size: var(--step--1);
 	}
 	.guides ul {
 		list-style: none;

@@ -39,7 +39,7 @@ No consent banner: GA4 sets cookies on first load. Add Consent Mode v2 and a ban
 
 | Key | Values |
 |---|---|
-| `page_type` | `home`, `blog_index`, `blog_post`, `topic`, `guide`, `about`, `projects`, `qr`, `not_found`, `tool` |
+| `page_type` | `home`, `blog_index`, `blog_post`, `topic`, `guide`, `guide_index`, `about`, `projects`, `qr`, `not_found`, `tool` |
 | `content_group` | `home`, `writing`, `site`, `tools` |
 | `article_id` | Post slug (blog posts only) |
 | `article_title` | Post title (blog posts only; not sent to GA4, which has `page_title`) |

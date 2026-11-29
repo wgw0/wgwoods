@@ -4,13 +4,53 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="page" data-link-location="footer">
-	<p>&copy; {year} {SITE_TITLE}</p>
+	<p class="copy">
+		&copy; {year} {SITE_TITLE}
+		<button type="button" class="theme" data-theme-toggle aria-label="Switch to dark mode">
+			<svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+				<path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a7.5 7.5 0 1 0 11.5 11.5Z" />
+			</svg>
+			<svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+				<circle cx="12" cy="12" r="4.5" fill="currentColor" />
+				<path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" />
+			</svg>
+			<span data-theme-label>Dark mode</span>
+		</button>
+	</p>
 	<ul>
 		<li><a href="mailto:hello@wgwoods.co.uk">Email</a></li>
 		<li><a href={LINKEDIN_URL} rel="me noopener" target="_blank">LinkedIn</a></li>
 		<li><a href={GITHUB_URL} rel="me noopener" target="_blank">GitHub</a></li>
 	</ul>
 </footer>
+
+<script>
+	// Light/dark toggle. With no saved choice the site follows the device setting.
+	const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const label = document.querySelector<HTMLElement>('[data-theme-label]');
+	const root = document.documentElement;
+	const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+	const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (prefersDark.matches ? 'dark' : 'light');
+	const sync = () => {
+		const next = current() === 'dark' ? 'light' : 'dark';
+		if (label) label.textContent = next === 'dark' ? 'Dark mode' : 'Light mode';
+		button?.setAttribute('aria-label', `Switch to ${next} mode`);
+		button?.classList.toggle('is-dark', current() === 'dark');
+	};
+	button?.addEventListener('click', () => {
+		const theme = current() === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = theme;
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {}
+		const color = theme === 'dark' ? '#0f172a' : '#ffffff';
+		document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+		sync();
+	});
+	prefersDark.addEventListener('change', sync);
+	sync();
+</script>
+
 <style>
 	footer {
 		display: flex;
@@ -21,6 +61,39 @@ const year = new Date().getFullYear();
 		border-top: 1px solid var(--rule);
 		color: var(--ink-soft);
 		font-size: var(--step--1);
+	}
+	.copy {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: var(--space-4);
+	}
+	.theme {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: 0.3em 0.8em;
+		border: 1px solid var(--rule);
+		border-radius: 999px;
+		background: none;
+		font: inherit;
+		color: var(--ink-soft);
+		cursor: pointer;
+		transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+	}
+	.theme:hover {
+		border-color: var(--gold);
+		color: var(--ink);
+	}
+	.theme svg {
+		color: var(--gold);
+	}
+	.theme .sun,
+	.theme.is-dark .moon {
+		display: none;
+	}
+	.theme.is-dark .sun {
+		display: block;
 	}
 	ul {
 		display: flex;

@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { PERSON_ID, SITE_ORIGIN, websiteSchema } from '../../lib/person';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const description = 'Practical guides by William Woods, written for people doing the work.';
+---
+
+<Base
+	title={`Guides | ${SITE_TITLE}`}
+	description={description}
+	pageType="guide_index"
+	jsonLd={[
+		websiteSchema,
+		{
+			'@type': 'CollectionPage',
+			'@id': `${SITE_ORIGIN}/guides/#page`,
+			url: `${SITE_ORIGIN}/guides/`,
+			name: 'Guides',
+			description,
+			author: { '@id': PERSON_ID },
+			isPartOf: { '@id': websiteSchema['@id'] },
+		},
+	]}
+>
+	<h1>Guides</h1>
+	<PostList posts={guides} dateFormat="short" base="/guides" />
+	<p class="more">Looking for articles? See <a href="/blog">all writing</a>.</p>
+</Base>
+
+<style>
+	h1 {
+		margin-bottom: var(--space-8);
+	}
+	.more {
+		margin-top: var(--space-10);
+		color: var(--ink-soft);
+	}
+</style>

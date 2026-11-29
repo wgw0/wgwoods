@@ -31,6 +31,20 @@ const ogImageURL = new URL(ogImage, Astro.site);
 
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+<!-- Apply a saved light/dark choice before the page paints, so it doesn't flash. See Footer.astro. -->
+<script is:inline>
+	(() => {
+		let theme = null;
+		try {
+			theme = localStorage.getItem('theme');
+		} catch {}
+		if (theme === 'light' || theme === 'dark') {
+			document.documentElement.dataset.theme = theme;
+			const color = theme === 'dark' ? '#0f172a' : '#ffffff';
+			document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
+		}
+	})();
+</script>
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

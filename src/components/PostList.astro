@@ -2,18 +2,21 @@
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 interface Props {
-	posts: CollectionEntry<'blog'>[];
+	posts: (CollectionEntry<'blog'> | CollectionEntry<'guides'>)[];
 	dateFormat?: 'long' | 'short';
+	base?: string; // URL prefix for each item, e.g. '/guides'
 }
-const { posts, dateFormat = 'long' } = Astro.props;
+const { posts, dateFormat = 'long', base = '/blog' } = Astro.props;
+// Guides have a shorter title for lists
+const listTitle = (post: Props['posts'][number]) => ('shortTitle' in post.data ? post.data.shortTitle : post.data.title);
 ---
 
 <ul class="posts" data-link-location="post_list">
 	{
 		posts.map((post) => (
 			<li>
-				<a href={`/blog/${post.id}/`}>
-					<span class="title">{post.data.title}</span>
+				<a href={`${base}/${post.id}/`}>
+					<span class="title">{listTitle(post)}</span>
 					<span class="description">{post.data.description}</span>
 				</a>
 				<FormattedDate date={post.data.pubDate} format={dateFormat} />
