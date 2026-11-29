@@ -87,15 +87,18 @@ const person = await personSchema();
 
 			<section class="speaking" aria-labelledby="speaking-heading" data-link-location="about_speaking">
 				<h2 id="speaking-heading">Speaking</h2>
-				<a class="talk" href={ACCU_TALK_URL}>
-					<span class="talk-play" aria-hidden="true">
-						<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
-					</span>
+				<div class="talk">
+					<a class="talk-play" href={ACCU_TALK_URL} aria-label="Watch the talk on YouTube">
+						<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
+					</a>
 					<span>
-						<span class="talk-title">Work-Work Balance: Organisational Culture Matters</span>
-						<span class="meta">ACCU 2024 · April 2024 · Watch on YouTube</span>
+						<a class="talk-title" href={ACCU_TALK_URL}>Work-Work Balance: Organisational Culture Matters</a>
+						<span class="meta">
+							ACCU 2024 · April 2024 · <a href={ACCU_TALK_URL}>Video</a> ·
+							<a href="/blog/organisational-culture-understanding/#talk-accu-2024">Slides and script</a>
+						</span>
 					</span>
-				</a>
+				</div>
 			</section>
 
 			<section class="experience" aria-labelledby="experience-heading" data-link-location="about_experience">
@@ -212,9 +215,15 @@ const person = await personSchema();
 		color: var(--ink);
 		transition: border-color 150ms var(--ease-out);
 	}
-	.talk:hover {
-		border-color: var(--gold);
+	.talk-title {
+		text-decoration: none;
 		color: var(--ink);
+	}
+	.talk-title:hover {
+		color: var(--accent);
+	}
+	.talk-play:hover {
+		filter: brightness(1.08);
 	}
 	.talk-play {
 		flex: none;

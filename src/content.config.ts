@@ -19,6 +19,8 @@ const blog = defineCollection({
 			originalUrl: z.string().url().optional(),
 			// Topic slugs from src/data/topics.ts
 			topics: z.array(z.enum(topicSlugs)).default([]),
+			// A talk id from src/data/talks.ts, shown as a slide viewer at the end of the post
+			talk: z.string().optional(),
 		}),
 });
 

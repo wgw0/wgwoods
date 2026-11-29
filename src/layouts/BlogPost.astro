@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import AuthorBox from '../components/AuthorBox.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import SlideDeck from '../components/SlideDeck.astro';
 import { SUBSTACK_URL } from '../consts';
 import { topics as topicInfo } from '../data/topics';
 import { PERSON_ID, SITE_ORIGIN, websiteSchema } from '../lib/person';
@@ -10,7 +11,7 @@ import Base from './Base.astro';
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; readingMinutes: number };
 
-const { id, title, description, pubDate, updatedDate, heroImage, originalUrl, topics, readingMinutes } = Astro.props;
+const { id, title, description, pubDate, updatedDate, heroImage, originalUrl, topics, talk, readingMinutes } = Astro.props;
 
 const url = `${SITE_ORIGIN}/blog/${id}/`;
 const topicNames = topics.map((t) => topicInfo[t].name);
@@ -89,6 +90,7 @@ const jsonLd = [
 		<div class="prose" data-article-body data-link-location="article_body">
 			<slot />
 		</div>
+		{talk && <SlideDeck id={talk} />}
 		{
 			originalUrl && (
 				<p class="origin" data-link-location="article_origin">

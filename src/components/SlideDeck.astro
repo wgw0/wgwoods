@@ -1,0 +1,358 @@
+---
+// Slide viewer for a talk: one slide at a time with what was said under it.
+// Without JavaScript every slide is listed in order, so the full script is always in the page.
+import { Image } from 'astro:assets';
+import { slideImages, talks } from '../data/talks';
+
+interface Props {
+	id: string;
+}
+const { id } = Astro.props;
+const talk = talks[id];
+const images = slideImages(id);
+if (!talk || images.length !== talk.slides.length) {
+	throw new Error(`Talk "${id}": ${images.length} slide images for ${talk?.slides.length ?? 0} slides`);
+}
+const total = talk.slides.length;
+---
+
+<section class="deck" aria-labelledby={`talk-${id}`} data-deck data-link-location="article_talk">
+	<p class="kicker">From the talk</p>
+	<h2 id={`talk-${id}`}>{talk.title}</h2>
+	<p class="meta">
+		{talk.event} · {talk.date}
+		{
+			talk.videoUrl && (
+				<>
+					{' · '}
+					<a href={talk.videoUrl}>Watch on YouTube</a>
+				</>
+			)
+		}
+	</p>
+	<p class="intro">The slides from the talk, with what I said on each one.</p>
+
+	<div class="controls" hidden data-controls>
+		<button type="button" class="nav" data-prev aria-label="Previous slide">
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z" /></svg>
+		</button>
+		<p class="count" aria-live="polite"><span data-current>1</span> / {total}</p>
+		<button type="button" class="nav" data-next aria-label="Next slide">
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z" /></svg>
+		</button>
+		<button type="button" class="all" data-all aria-pressed="false">Show all slides</button>
+	</div>
+	<div class="bar" hidden data-bar><span></span></div>
+
+	<ol class="slides">
+		{
+			talk.slides.map((slide, i) => (
+				<li class="slide" data-slide id={`${id}-slide-${i + 1}`}>
+					<figure>
+						<Image
+							src={images[i]}
+							alt={`Slide ${i + 1}: ${slide.title}`}
+							widths={[640, 960, 1280, 1920]}
+							sizes="(max-width: 46rem) 100vw, 46rem"
+							loading={i === 0 ? 'eager' : 'lazy'}
+							quality={85}
+						/>
+						<figcaption class="label">
+							Slide {i + 1} of {total}
+						</figcaption>
+					</figure>
+					{slide.script && (
+						<div class="script">
+							{slide.script.map((para) => (
+								<p>{para}</p>
+							))}
+						</div>
+					)}
+					{slide.references && (
+						<ol class="refs">
+							{slide.references.map((ref) => (
+								<li>
+									{ref.text} <a href={ref.url}>Link</a>
+								</li>
+							))}
+						</ol>
+					)}
+				</li>
+			))
+		}
+	</ol>
+
+	<div class="below" hidden data-below>
+		<button type="button" class="step" data-prev>← Previous</button>
+		<button type="button" class="step next" data-next>Next: <span data-next-title></span> →</button>
+	</div>
+</section>
+
+<style>
+	.deck {
+		margin-top: var(--space-16);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--rule);
+	}
+	.kicker {
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	h2 {
+		margin-top: var(--space-2);
+		font-size: var(--step-3);
+		line-height: 1.15;
+	}
+	.meta {
+		margin-top: var(--space-2);
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-soft);
+	}
+	.intro {
+		margin-top: var(--space-4);
+		color: var(--ink-soft);
+	}
+
+	.controls {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-6);
+	}
+	.controls[hidden],
+	.bar[hidden],
+	.nav[hidden],
+	.count[hidden] {
+		display: none;
+	}
+	.nav {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		border: 1px solid var(--gold);
+		background: var(--canvas);
+		color: var(--ink);
+		cursor: pointer;
+		transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+	}
+	.nav:hover:not(:disabled) {
+		background: var(--gold);
+		color: #0f172a;
+	}
+	.nav:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.count {
+		min-width: 4.5rem;
+		text-align: center;
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: var(--ink-soft);
+		font-variant-numeric: tabular-nums;
+	}
+	.all {
+		margin-left: auto;
+		background: none;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		font-size: var(--step--1);
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-underline-offset: 0.22em;
+		cursor: pointer;
+	}
+	.all:hover {
+		color: var(--accent);
+	}
+	.bar {
+		height: 2px;
+		margin-top: var(--space-3);
+		background: var(--rule);
+		border-radius: 1px;
+		overflow: hidden;
+	}
+	.bar span {
+		display: block;
+		height: 100%;
+		background: var(--gold);
+		transform-origin: left;
+		transition: transform 250ms var(--ease-out);
+	}
+
+	.slides {
+		list-style: none;
+		margin: var(--space-6) 0 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-12);
+	}
+	figure {
+		margin: 0;
+	}
+	figure img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
+		border: 1px solid var(--rule);
+		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px -12px rgba(15, 23, 42, 0.25);
+		touch-action: pan-y;
+	}
+	.label {
+		margin-top: var(--space-2);
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		color: var(--ink-soft);
+	}
+	.script {
+		margin-top: var(--space-4);
+		padding: var(--space-4) var(--space-6);
+		border-left: 2px solid var(--gold);
+		background: var(--surface);
+		border-radius: 0 8px 8px 0;
+		display: grid;
+		gap: var(--space-3);
+		line-height: 1.7;
+	}
+	.refs {
+		margin-top: var(--space-4);
+		padding-left: 1.4em;
+		display: grid;
+		gap: var(--space-2);
+		font-size: var(--step--1);
+		color: var(--ink-soft);
+	}
+	.refs li::marker {
+		color: var(--gold);
+	}
+
+	.below {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+	}
+	.below[hidden],
+	.step[hidden] {
+		display: none;
+	}
+	.step {
+		background: none;
+		border: 1px solid var(--rule);
+		border-radius: 999px;
+		padding: var(--space-2) var(--space-4);
+		font: inherit;
+		font-size: var(--step--1);
+		color: var(--ink);
+		cursor: pointer;
+		transition: border-color 150ms var(--ease-out);
+	}
+	.step:hover {
+		border-color: var(--gold);
+	}
+	.step.next {
+		margin-left: auto;
+		text-align: right;
+	}
+
+	/* One slide at a time once the script below has run */
+	.deck.is-stepper .slide:not(.is-current) {
+		display: none;
+	}
+	.deck.is-stepper .label {
+		display: none;
+	}
+	.deck.is-stepper .slide.is-current {
+		animation: fade 200ms var(--ease-out);
+	}
+	@keyframes fade {
+		from {
+			opacity: 0.4;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.deck.is-stepper .slide.is-current {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	for (const deck of document.querySelectorAll<HTMLElement>('[data-deck]')) {
+		const slides = [...deck.querySelectorAll<HTMLElement>('[data-slide]')];
+		const controls = deck.querySelector<HTMLElement>('[data-controls]')!;
+		const bar = deck.querySelector<HTMLElement>('[data-bar]')!;
+		const fill = bar.querySelector<HTMLElement>('span')!;
+		const [prev, prevBelow] = deck.querySelectorAll<HTMLButtonElement>('[data-prev]');
+		const [next, nextBelow] = deck.querySelectorAll<HTMLButtonElement>('[data-next]');
+		const below = deck.querySelector<HTMLElement>('[data-below]')!;
+		const nextTitle = deck.querySelector<HTMLElement>('[data-next-title]')!;
+		const titles = slides.map((s) => s.querySelector('img')?.alt.replace(/^Slide \d+: /, '') ?? '');
+		const all = deck.querySelector<HTMLButtonElement>('[data-all]')!;
+		const current = deck.querySelector<HTMLElement>('[data-current]')!;
+		let index = 0;
+
+		const show = (i: number, scroll = false) => {
+			index = Math.max(0, Math.min(slides.length - 1, i));
+			slides.forEach((s, n) => s.classList.toggle('is-current', n === index));
+			current.textContent = String(index + 1);
+			prev.disabled = index === 0;
+			next.disabled = index === slides.length - 1;
+			prevBelow.hidden = index === 0;
+			nextBelow.hidden = index === slides.length - 1;
+			nextTitle.textContent = titles[index + 1] ?? '';
+			fill.style.transform = `scaleX(${(index + 1) / slides.length})`;
+			// Keep the controls in view when a long script pushed them off screen
+			if (scroll && controls.getBoundingClientRect().top < 0) controls.scrollIntoView({ block: 'start' });
+		};
+		const setStepper = (on: boolean) => {
+			deck.classList.toggle('is-stepper', on);
+			all.setAttribute('aria-pressed', String(!on));
+			all.textContent = on ? 'Show all slides' : 'Show one at a time';
+			prev.hidden = next.hidden = bar.hidden = below.hidden = !on;
+			current.parentElement!.hidden = !on;
+			if (on) show(index);
+		};
+
+		controls.hidden = false;
+		setStepper(true);
+		prev.addEventListener('click', () => show(index - 1, true));
+		next.addEventListener('click', () => show(index + 1, true));
+		prevBelow.addEventListener('click', () => show(index - 1, true));
+		nextBelow.addEventListener('click', () => show(index + 1, true));
+		all.addEventListener('click', () => setStepper(!deck.classList.contains('is-stepper')));
+
+		// Arrow keys while the pointer or focus is in the deck
+		let active = false;
+		deck.addEventListener('pointerenter', () => (active = true));
+		deck.addEventListener('pointerleave', () => (active = false));
+		document.addEventListener('keydown', (e) => {
+			if (!deck.classList.contains('is-stepper') || e.altKey || e.ctrlKey || e.metaKey) return;
+			if (!active && !deck.contains(document.activeElement)) return;
+			if (e.key === 'ArrowRight') show(index + 1);
+			else if (e.key === 'ArrowLeft') show(index - 1);
+		});
+
+		// Swipe on the slide image
+		let startX = 0;
+		deck.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+		deck.addEventListener(
+			'touchend',
+			(e) => {
+				if (!deck.classList.contains('is-stepper') || !(e.target as Element).closest('figure')) return;
+				const dx = e.changedTouches[0].clientX - startX;
+				if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+			},
+			{ passive: true },
+		);
+	}
+</script>
