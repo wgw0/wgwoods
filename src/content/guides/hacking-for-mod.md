@@ -10,6 +10,8 @@ faq:
     a: 'More than you think. Treat the list of contacts you are given as a starting point, aim for about one interview per team member each week, and ask everyone you interview for three to five more names. Expect two or three of those to turn into interviews.'
   - q: 'Who can we interview apart from the MoD?'
     a: 'Anyone else who has the same kind of problem. No problem is completely unique: universities, charities, councils, NHS staff and private companies deal with versions of most MoD problems, and their experience is useful evidence. Your academic and industry advisors can introduce you to people.'
+  - q: 'How should we ask people for an interview?'
+    a: 'Send a short message with one clear request: say you are a student working on an MoD problem through Hacking for MoD, explain why you picked them, and ask for 20 minutes. Offer to send the questions in advance, follow up once if you hear nothing, and afterwards ask who else you should speak to.'
   - q: 'What makes a good MVP for H4MoD?'
     a: 'One that is objective, effective and realistic. You should be able to explain how you got to it, your problem sponsor should agree the logic holds up, and it should be something the organisation could actually adopt. It does not have to be big: properly validating a problem so it can be escalated can be a good MVP if the evidence behind it is solid.'
   - q: 'Should we build the software for our problem sponsor?'
@@ -48,27 +50,79 @@ A few habits make a big difference:
 - Talk to your advisors, and talk to them more than once. Industry advisors in particular know a lot of people.
 - Keep a log of who you spoke to, when, what about, and who they put you in touch with. A shared spreadsheet is enough.
 
-People who aren't directly involved in your problem can still give you useful context about how the organisation works.
+People who aren't directly involved in your problem can still give you useful context about how the organisation works. The next section has ideas for where to find them.
 
-### Who to talk to, by type of problem
+## Who to talk to: ideas by type of problem
 
-No problem is 100% unique. Your sponsor's organisation is one of thousands in the country, and plenty of others have dealt with something similar. Here's where I would look, depending on the kind of problem you have.
+No problem is 100% unique. Your sponsor's organisation is one of thousands in the country, and plenty of others have dealt with something similar. These are the places I'd look, starting closest to your problem and working outwards.
+
+### Work through the canvas
+
+A good way to spot gaps is to look at your Mission Model Canvas and ask who you've spoken to for each box. Most teams interview plenty of beneficiaries and end users and almost nobody else. The boxes people forget are often the ones that decide whether your solution happens:
+
+- **Buy-in and support.** Who would have to approve this? Think budget holders, security and information assurance staff, IT, legal, and whoever owns the policy your solution touches. Ask them what would make them say no.
+- **Deployment.** Who would roll it out, train people on it and support it day to day? Trainers, administrators and IT support staff usually know where previous changes went wrong.
+- **Key partners and resources.** Who supplies, maintains or depends on the current way of doing things? If you change it, who else is affected?
+- **People who might resist.** Someone who is comfortable with the current process, or who built it, is worth interviewing. Their objections will come up later anyway, so it's better to hear them early.
+
+### Inside defence, beyond your starting list
+
+- **The same problem elsewhere in defence.** If your sponsor is in the Army, there's a good chance the Navy or the RAF has a version of the same problem, and may have tried something. Ask your sponsor who their opposite numbers are.
+- **The people the problem actually affects.** Starting lists are often weighted towards managers. Ask to speak to the people at the bottom of the process too: recruits, trainees, junior staff and civil servants who do the work every day.
+- **People in uniform on campus.** Many universities have a University Officers' Training Corps, a University Air Squadron or a University Royal Naval Unit. Their staff and members are close by and can give you a quick read on how military life and training work.
+- **Veterans and reservists.** People who have recently left the forces can often speak more freely about how things work in practice. Your university may have an armed forces network or staff with a service background. Reservists also hold civilian jobs, so they can compare both worlds.
+- **Previous H4MoD teams.** Students from earlier years, at your university and others, may have worked on a related problem. Your module lead can usually put you in touch.
+
+### Outside defence
 
 **Personnel or organisational problems.** The university almost certainly has the same issue. Work out who deals with it there and ask them how. If your problem is recruiting from under-represented groups, for example, the university probably runs schemes for exactly that. Learn from what they've tried, adapt it to your case, and spot the likely problems early.
 
+**Recruitment and retention problems.** Any employer with high turnover or a hard-to-fill workforce is worth a conversation: police forces, fire and rescue services, the NHS, retail and hospitality. Police and fire services are especially useful because, like the military, they recruit large numbers of people into uniformed, hierarchical organisations with long initial training.
+
 **Digital or process problems.** Companies deal with these constantly, and some of them sell the fix. Be careful with off-the-shelf answers: think through the pros and cons, how well it would fit your sponsor, and what you would have to change. It's also worth finding other organisations that had the same problem (your advisors can help) and asking how their system worked out and what they'd do differently.
 
-**Skills and training problems.** The NHS has the same challenge of keeping staff skills up to date, paramedics especially. NHS staff are busy, but universities have nursing and paramedic lecturers who are usually happy to help, and they can speak from both a university and a healthcare point of view. Ask your lecturers to introduce you if you get stuck.
+**Skills and training problems.** The NHS has the same challenge of keeping staff skills up to date, paramedics especially. NHS staff are busy, but universities have nursing and paramedic lecturers who are usually happy to help, and they can speak from both a university and a healthcare point of view. Ask your lecturers to introduce you if you get stuck. Professional bodies that run continuing professional development schemes are worth contacting as well.
 
-**Environmental problems.** Look for environmental charities near your sponsor's base and ask what they would want from a solution and what they think could be done better. A lot of sustainability policy is hard to change, so focus on the parts you can affect.
+**Data and knowledge management problems.** If information is being lost, duplicated or kept in the wrong places, talk to people whose job is managing it: records managers, archivists, librarians and data protection officers. Your university has all of these, and they deal with the same questions about what to keep, who can see it and how to find it again.
 
-**Information sharing problems.** Local councils are always trying to get information to people in their area. Ask what they do to make it accessible and whether any of it would transfer. Also talk to the people the information is meant for: is the problem that they can't see it, or that it isn't relevant to them?
+**Procurement and finance problems.** Councils, NHS trusts and universities all buy things under public sector rules, so they face many of the same constraints as the MoD. Your university's procurement team is an easy first interview.
+
+**Estates and infrastructure problems.** Housing associations, university estates teams and NHS estates departments all look after large, ageing property portfolios on tight budgets. If your problem involves buildings, accommodation or maintenance, they'll recognise it.
+
+**Logistics and supply problems.** Supermarkets, couriers and logistics firms move things to the right place at the right time for a living. Ask how they track stock, plan for spikes in demand and deal with things going missing.
+
+**Wellbeing and mental health problems.** Talk to student support and staff wellbeing services at your university, mental health charities, and service charities that support veterans and their families. Occupational health teams in large employers are another good source.
+
+**Environmental problems.** Look for environmental charities near your sponsor's base and ask what they would want from a solution and what they think could be done better. Your university's sustainability team is worth a conversation too. A lot of sustainability policy is hard to change, so focus on the parts you can affect.
+
+**Information sharing problems.** Local councils are always trying to get information to people in their area. Ask what they do to make it accessible and whether any of it would transfer. Internal communications teams in large employers deal with the same thing inside an organisation. Also talk to the people the information is meant for: is the problem that they can't see it, or that it isn't relevant to them?
 
 **Health and safety problems.** Every company has to deal with these. Pick the type of business closest to your case and contact a few. If your problem is workshop safety, talk to businesses that run workshops.
 
 **Operations problems.** Common in medium and large organisations, usually involving duplicated effort and slow systems. Talk to manufacturing, logistics or large service companies about how they cut waste, and look at process improvement methods such as lean. A solution like this is strategic, so you will need senior buy-in.
 
 If your problem doesn't fit any of these, brainstorm which other organisations face something like it, then ask your academic and industry mentors who they know.
+
+### Use desk research to find names
+
+Reading about your problem is also a good way to find people to interview:
+
+- **Reports.** National Audit Office reports and House of Commons Defence Committee inquiries cover a lot of MoD problems in detail. They name the organisations involved, and committee inquiries list who gave evidence.
+- **Academic papers.** The authors of papers on your topic are often happy to talk to students, and your lecturers may know them.
+- **LinkedIn.** Search for job titles rather than names, for example "training manager" or "records manager", and look at who has worked on similar problems.
+- **Conferences and events.** Speakers at industry events have already shown they're willing to talk about the subject.
+
+### How to ask
+
+Most people say yes to a student who asks well. A short message works best:
+
+> Hi Sam, I'm a student at the University of X working on a Ministry of Defence problem through the Hacking for MoD programme. We're looking at how organisations keep staff training records up to date, and I understand your team dealt with something similar. Would you have 20 minutes for a call in the next couple of weeks? I'm happy to send the questions in advance.
+
+Keep it to one clear request, say why you picked them, and give a time limit. If you don't hear back, follow up once a week later. After the interview, thank them, ask who else you should speak to, and if you can, let them know how the project turned out. People who hear back are much more willing to help the next team.
+
+### Stay within what people can share
+
+Some of the people you talk to will work with sensitive information. You don't need it. Ask about processes, experiences and opinions rather than anything operational or classified, and if someone says they can't answer a question, move on. Some MoD staff may need their line manager's agreement before talking to you, so ask your sponsor to help with introductions where needed.
 
 ## Use the iterations
 
@@ -133,6 +187,7 @@ There's no syllabus to memorise for this module. What you get out of it is pract
 ## Checklist
 
 - Treat your first contact list as a starting point and keep asking for more names.
+- Check you have spoken to someone for every box on your canvas, including buy-in and deployment.
 - Log every interview: who, when, what about, and who they referred you to.
 - Go back to stakeholders with each new version of your idea.
 - Frame the problem as a problem, not as "X needs Y".
