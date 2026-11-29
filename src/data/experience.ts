@@ -2,6 +2,7 @@
 // Add a job by copying an employer block; add a promotion by adding a role at the top of `roles`.
 //   start / end: 'Mon YYYY'; leave `end` out for a current role
 //   org:         optional line under the role title (e.g. the client)
+//   link:        optional { text, url } shown after the summary, e.g. a related guide
 //   summary:     optional short paragraphs about the role, written as prose rather than CV bullets
 
 export type Role = {
@@ -10,6 +11,7 @@ export type Role = {
 	start: string;
 	end?: string;
 	summary?: string[];
+	link?: { text: string; url: string };
 };
 
 export type Employer = {
@@ -45,7 +47,7 @@ export const experience: Employer[] = [
 		location: 'University of Portsmouth',
 		roles: [
 			{
-				title: 'Consulting Engagement – Ministry of Defence',
+				title: 'Consulting Engagement – Ministry of Defence (Hacking for MoD)',
 				org: 'Defence Intelligence Training Group',
 				start: 'Sep 2023',
 				end: 'Dec 2023',
@@ -53,6 +55,7 @@ export const experience: Employer[] = [
 					'I led a team of six advising the Defence School of Intelligence on a specific organisational problem. We ran discovery interviews and workshops with MoD personnel, civil servants and contractors to check we had understood the problem properly before trying to solve it.',
 					'Our final report set out a solution and how to put it in place, including the risks, the dependencies and what it would take for people to actually adopt it.',
 				],
+				link: { text: 'Read my guide to Hacking for MoD', url: '/guides/hacking-for-mod/' },
 			},
 			{
 				title: 'Business Systems Analysis Project – Ophthalmic Manufacturing Company',

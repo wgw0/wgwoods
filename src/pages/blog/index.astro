@@ -11,6 +11,8 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
+const guides = (await getCollection('guides')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
 const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
 ---
 
@@ -31,6 +33,22 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 			</section>
 		))
 	}
+
+	<section class="guides" id="guides" aria-labelledby="guides-heading" data-link-location="post_list">
+		<h2 id="guides-heading">Guides</h2>
+		<ul>
+			{
+				guides.map((g) => (
+					<li>
+						<a href={`/guides/${g.id}/`}>
+							<span class="guide-title">{g.data.shortTitle}</span>
+							<span class="guide-desc">{g.data.description}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 
 	<section class="linkedin" aria-labelledby="linkedin-heading">
 		<h2 id="linkedin-heading">On LinkedIn</h2>
@@ -57,6 +75,39 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 </Base>
 
 <style>
+	.guides {
+		margin-top: var(--space-16);
+	}
+	.guides ul {
+		list-style: none;
+		margin: var(--space-4) 0 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-4);
+	}
+	.guides a {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-6);
+		border: 1px solid var(--rule);
+		border-top: 2px solid var(--gold);
+		border-radius: 8px;
+		background: var(--surface);
+		text-decoration: none;
+		transition: border-color 150ms var(--ease-out);
+	}
+	.guides a:hover {
+		border-color: var(--gold);
+	}
+	.guide-title {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--step-2);
+		color: var(--ink);
+	}
+	.guide-desc {
+		color: var(--ink-soft);
+	}
 	.topic-nav {
 		display: flex;
 		flex-wrap: wrap;

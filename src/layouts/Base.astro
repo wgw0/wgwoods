@@ -24,7 +24,7 @@ const inferredType =
 const type = pageType ?? inferredType;
 const page: PageData = {
 	page_type: type,
-	content_group: type === 'blog_post' || type === 'blog_index' || type === 'topic' ? 'writing' : type === 'home' ? 'home' : 'site',
+	content_group: type === 'blog_post' || type === 'blog_index' || type === 'topic' || type === 'guide' ? 'writing' : type === 'home' ? 'home' : 'site',
 	...pageData,
 };
 const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;

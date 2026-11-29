@@ -6,7 +6,12 @@ import { ogImage } from '../../lib/og';
 // /og/<post-id>.png for each post, plus /og/default.png for every other page.
 export const getStaticPaths: GetStaticPaths = async () => {
 	const posts = await getCollection('blog');
+	const guides = await getCollection('guides');
 	return [
+		...guides.map((guide) => ({
+			params: { slug: `guide-${guide.id}` },
+			props: { title: guide.data.shortTitle, kicker: 'Guide' },
+		})),
 		...posts.map((post) => ({
 			params: { slug: post.id },
 			props: {

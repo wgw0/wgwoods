@@ -24,4 +24,18 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+// Standalone guides at /guides/<id>/: practical, search-friendly pages kept out of the post list.
+const guides = defineCollection({
+	loader: glob({ base: './src/content/guides', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		shortTitle: z.string(), // used in lists and link cards
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		updatedDate: z.coerce.date().optional(),
+		// Shown as an FAQ section at the end and marked up for search engines
+		faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+	}),
+});
+
+export const collections = { blog, guides };

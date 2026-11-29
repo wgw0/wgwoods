@@ -127,6 +127,11 @@ const person = await personSchema();
 												))}
 											</div>
 										)}
+										{role.link && (
+											<p class="role-link">
+												<a href={role.link.url}>{role.link.text} →</a>
+											</p>
+										)}
 									</li>
 								))}
 							</ol>
@@ -322,6 +327,10 @@ const person = await personSchema();
 		font-size: var(--step--1);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
+	}
+	.role-link {
+		margin-top: var(--space-3);
+		font-size: var(--step--1);
 	}
 	.summary {
 		margin-top: var(--space-3);

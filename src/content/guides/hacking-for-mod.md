@@ -1,0 +1,146 @@
+---
+title: 'Hacking for MoD (H4MoD): a practical guide from someone who has done it'
+shortTitle: 'Hacking for MoD: a student guide'
+description: 'Practical advice for students on the Hacking for MoD (H4MoD) module: finding interviewees, using the Mission Model Canvas, building a realistic MVP, getting buy-in and writing the report.'
+pubDate: '2026-11-29'
+faq:
+  - q: 'What is Hacking for MoD (H4MoD)?'
+    a: 'Hacking for MoD is a university module run by the Common Mission Project, a UK charity. Teams of four or five students take a real problem submitted by someone in the Ministry of Defence (the problem sponsor) and use lean start-up methods to understand it, validate it and propose a solution.'
+  - q: 'How many interviews do we need?'
+    a: 'More than you think. Treat the list of contacts you are given as a starting point, aim for about one interview per team member each week, and ask everyone you interview for three to five more names. Expect two or three of those to turn into interviews.'
+  - q: 'Who can we interview apart from the MoD?'
+    a: 'Anyone else who has the same kind of problem. No problem is completely unique: universities, charities, councils, NHS staff and private companies deal with versions of most MoD problems, and their experience is useful evidence. Your academic and industry advisors can introduce you to people.'
+  - q: 'What makes a good MVP for H4MoD?'
+    a: 'One that is objective, effective and realistic. You should be able to explain how you got to it, your problem sponsor should agree the logic holds up, and it should be something the organisation could actually adopt. It does not have to be big: properly validating a problem so it can be escalated can be a good MVP if the evidence behind it is solid.'
+  - q: 'Should we build the software for our problem sponsor?'
+    a: 'No. You are proposing a minimum viable product, not delivering one. Set out the requirements and the reasons behind them for each stakeholder, and leave the building to the people who will own it.'
+  - q: 'How do we get our solution implemented after the module ends?'
+    a: 'Find out which role would own your type of solution, talk to that person early and often, and make a clear case for why it is worth their time, including what happens if nothing changes. Desirability leads to buy-in, and buy-in leads to implementation.'
+  - q: 'Is a site visit worth it?'
+    a: 'Yes. You learn a lot in a short time and can talk to people, such as recruits, who are hard to reach by email or phone. Check what travel funding your university offers.'
+---
+
+I did Hacking for MoD in the final year of my Software Engineering degree at the University of Portsmouth, leading a team of six on a problem from the Defence School of Intelligence. It was the part of my degree I enjoyed most, and students on the module have asked me about it often enough since that I gave a talk to the next cohort and wrote up my advice. This is that advice, tidied up.
+
+It's written for students in the middle of the module: you have your problem, you have your first list of contacts, and you want to know what to do to get a good outcome and a good mark.
+
+## What Hacking for MoD is
+
+Hacking for MoD (H4MoD) is run by the [Common Mission Project](https://www.commonmission.uk/), a UK charity, with problems that come from people across the Ministry of Defence. Each problem has one problem sponsor, the person in the MoD who submitted it. Teams of [four or five students](https://www.kcl.ac.uk/dsd/postgraduate/h4mod) use lean start-up methods to understand the problem, check it is the real problem, and work towards a minimum viable product (MVP). The main tool is the Mission Model Canvas, which you keep updating as you learn.
+
+Universities run it in slightly different ways, so check your own module handbook for interview targets, deadlines and funding.
+
+## What my team did
+
+Our sponsor was a training organisation that couldn't collect and analyse the data it needed. Feedback systems across the organisation didn't work with each other, the existing guidance didn't give people much direction, and a lot of work was being done twice by hand.
+
+We proposed joining up the software the organisation already had, so it cost nothing extra, and sending the results to a data dashboard for analysis. Most of the value came from two things: uncovering what was actually going wrong, and making sure someone in the organisation would own the fix after we left.
+
+## Finding more people to interview
+
+The list of contacts you start with is a starting point, not the whole list. You will need many more interviews, from the MoD and from outside it. The more interviews you do, the more evidence you have, and the evidence is what your solution stands on.
+
+A few habits make a big difference:
+
+- Aim for about one interview per person in your team each week. It's fine to be below that early on; it gets easier as your network grows.
+- End every interview by asking "Who else should we speak to about this?" and "Where else might this problem happen?"
+- Ask each person for three to five names. Not all of them will reply, but two or three usually will.
+- Talk to your advisors, and talk to them more than once. Industry advisors in particular know a lot of people.
+- Keep a log of who you spoke to, when, what about, and who they put you in touch with. A shared spreadsheet is enough.
+
+People who aren't directly involved in your problem can still give you useful context about how the organisation works.
+
+### Who to talk to, by type of problem
+
+No problem is 100% unique. Your sponsor's organisation is one of thousands in the country, and plenty of others have dealt with something similar. Here's where I would look, depending on the kind of problem you have.
+
+**Personnel or organisational problems.** The university almost certainly has the same issue. Work out who deals with it there and ask them how. If your problem is recruiting from under-represented groups, for example, the university probably runs schemes for exactly that. Learn from what they've tried, adapt it to your case, and spot the likely problems early.
+
+**Digital or process problems.** Companies deal with these constantly, and some of them sell the fix. Be careful with off-the-shelf answers: think through the pros and cons, how well it would fit your sponsor, and what you would have to change. It's also worth finding other organisations that had the same problem (your advisors can help) and asking how their system worked out and what they'd do differently.
+
+**Skills and training problems.** The NHS has the same challenge of keeping staff skills up to date, paramedics especially. NHS staff are busy, but universities have nursing and paramedic lecturers who are usually happy to help, and they can speak from both a university and a healthcare point of view. Ask your lecturers to introduce you if you get stuck.
+
+**Environmental problems.** Look for environmental charities near your sponsor's base and ask what they would want from a solution and what they think could be done better. A lot of sustainability policy is hard to change, so focus on the parts you can affect.
+
+**Information sharing problems.** Local councils are always trying to get information to people in their area. Ask what they do to make it accessible and whether any of it would transfer. Also talk to the people the information is meant for: is the problem that they can't see it, or that it isn't relevant to them?
+
+**Health and safety problems.** Every company has to deal with these. Pick the type of business closest to your case and contact a few. If your problem is workshop safety, talk to businesses that run workshops.
+
+**Operations problems.** Common in medium and large organisations, usually involving duplicated effort and slow systems. Talk to manufacturing, logistics or large service companies about how they cut waste, and look at process improvement methods such as lean. A solution like this is strategic, so you will need senior buy-in.
+
+If your problem doesn't fit any of these, brainstorm which other organisations face something like it, then ask your academic and industry mentors who they know.
+
+## Use the iterations
+
+H4MoD is built on lean start-up. The canvases and templates matter, but so does the process behind them: form a hypothesis, test it with real people, change your idea, and test again.
+
+In practice that means going back to your stakeholders with each version of your solution and asking what they think, over and over, especially your sponsor and the people who would have to use or own the solution. If your canvas looks the same in week eight as it did in week two, you haven't been iterating.
+
+## Make your MVP objective, effective and realistic
+
+**Don't jump to conclusions.** You may already have an idea of the answer. Look at how you got there. If you can't explain the logic clearly, nobody else will follow it either. Walk your sponsor through your reasoning and check that they agree and that the facts hold up.
+
+**Check you aren't being too tech-minded.** Technology isn't always the answer. A useful test: if you had studied geology instead of computing, how would you approach this problem? Would your lecturer or a manager in the organisation reach the same solution as you? Probably not, so ask yourself what they would be thinking about that you aren't.
+
+**Be realistic.** I've seen teams propose solutions costing millions, such as replacing an entire technology estate. Don't do this. Keep the solution aimed at the problem, and don't let it grow. If you have to shrink the scope of the problem to keep it achievable, do that.
+
+**It doesn't have to be big.** Sometimes properly validating a problem so it can be escalated inside the organisation is a good MVP, as long as the evidence behind it is solid.
+
+**Don't let stakeholders hand you the answer.** Some will already have a solution in mind. Listen, but treat it as one hypothesis among several.
+
+**Don't offer to code it.** You are proposing a minimum viable product, not delivering a product. Set out the requirements and the reasons for them for each stakeholder.
+
+You'll defend your solution, and how you got to it, many times. Be prepared to back yourself.
+
+## Getting buy-in so it gets implemented
+
+If you've found a solution you believe in, you'll want it to happen after your team has moved on. That depends on the right people wanting it.
+
+In MoD organisations, individuals (strictly, their roles) own particular functions and projects. Find out which role would own your kind of solution and talk to that person. A lot.
+
+Make a clear case for why it's worth their time: what it does for them and their team. A good way to do this is to describe what happens if nothing changes. What gets worse, and for whom?
+
+Desirability leads to buy-in, and buy-in leads to implementation.
+
+## Writing the report
+
+These are the points from my coursework feedback that I think mattered most.
+
+**Frame the problem as a problem.** A problem is something that should be happening and isn't, or something that is happening and shouldn't be. Avoid problem statements of the form "X needs a new system". They describe a solution, not a problem, and close off other options. My feedback specifically praised framing it properly as a problem rather than "solutioneering".
+
+**Explain your reasoning.** Show how you got from the problem to your solution, step by step, in as much detail as you can. You've explained it out loud many times by now. Write it down properly.
+
+**Pinpoint the pain points.** Say exactly which problems your solution addresses, why they matter, and what fixing them does for the organisation.
+
+**Define the audience.** Be clear about who benefits, using job roles rather than names. If particular groups are helped, explain their needs and how your solution meets them.
+
+**Read it as an outsider.** Imagine giving the report to someone in the sponsoring organisation who wasn't involved. Would they follow your logic? Could they pick holes in any of your judgements? If so, add the context they'd need.
+
+## Working as a team
+
+Working as a group might be the biggest challenge your team faces. It was for mine.
+
+Everyone has different strengths, motivations and preferences for the kind of work they do. Talk about them openly and split the work accordingly. Everyone should contribute, but you don't all have to do the same thing: some people will write up interview notes while others develop the MVP. Keep that in mind when you assess each other's contributions.
+
+## Do a site visit
+
+If you can visit your sponsor, do. You learn a huge amount in a short time, and you can speak to people, such as recruits, who are hard to reach by email or phone. Ask what travel funding your university or the programme provides. It's also a good experience in itself: I visited an intelligence training base.
+
+## It's what you make of it
+
+There's no syllabus to memorise for this module. What you get out of it is practice at reasoning through a complicated problem in a real organisation, which is most of what work is. Talk to the guest lecturers and the advisors and find out who they know. The network you build is useful well beyond the module.
+
+## Checklist
+
+- Treat your first contact list as a starting point and keep asking for more names.
+- Log every interview: who, when, what about, and who they referred you to.
+- Go back to stakeholders with each new version of your idea.
+- Frame the problem as a problem, not as "X needs Y".
+- Check your solution isn't just the technical answer you started with.
+- Keep the MVP realistic and resist scope creep.
+- Don't offer to build the software.
+- Find the role that would own the solution, and get them on side early.
+- Show your reasoning in full in the report.
+- Visit the site if you can.
+
+If you're doing H4MoD now and want more specific advice, [message me on LinkedIn](https://www.linkedin.com/in/w-woods/).
