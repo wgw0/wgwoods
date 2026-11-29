@@ -13,7 +13,7 @@ Built using principles from Anthropic's frontend-design skill, Impeccable and Ta
 ## Principles
 
 1. **White page, navy type, gold accent.** Roughly 60% navy ink, 30% white and light grey, 10% gold.
-   Dark-mode devices get the inverse: a navy page with off-white type.
+   Light is the default for everyone. Visitors can switch to dark (a navy page with off-white type) with the footer toggle.
 2. **Type does the work.** Playfair Display (serif) for headings and post titles carries editorial
    authority; Inter (sans) for body text and navigation; JetBrains Mono for dates and metadata, the
    technical, data-driven voice.

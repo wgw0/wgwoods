@@ -1,6 +1,6 @@
 /*
   Design tokens for wgwoods.co.uk. See DESIGN.md for the reasoning.
-  White page, navy type, gold accent. Light and dark follow the visitor's device setting unless they pick one with the footer toggle.
+  White page, navy type, gold accent. Light is the default for everyone; visitors can switch to dark with the footer toggle.
 */
 
 :root {
@@ -44,24 +44,11 @@
 	--page: 46rem;
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-	color-scheme: light dark;
+	color-scheme: light;
 }
 
-/* Dark colours: used when the device prefers dark and the visitor hasn't picked light,
-   or when they've picked dark with the footer toggle (data-theme on <html>). */
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		--canvas: #0f172a;
-		--surface: #1e293b;
-		--ink: #f8fafc;
-		--ink-soft: #94a3b8;
-		--rule: #334155;
-		--accent: #d4af37;
-		--accent-strong: #e6c869;
-		--gold: #c5a880;
-		--selection: #3d3520;
-	}
-}
+/* Dark colours: only when the visitor picks dark with the footer toggle (data-theme on <html>).
+   Everyone else gets light, whatever their device setting. */
 :root[data-theme='dark'] {
 	--canvas: #0f172a;
 	--surface: #1e293b;
@@ -74,10 +61,6 @@
 	--selection: #3d3520;
 	color-scheme: dark;
 }
-:root[data-theme='light'] {
-	color-scheme: light;
-}
-
 *,
 *::before,
 *::after {

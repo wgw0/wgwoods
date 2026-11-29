@@ -25,12 +25,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <script>
-	// Light/dark toggle. With no saved choice the site follows the device setting.
+	// Light/dark toggle. Light is the default; a dark choice is saved in this browser.
 	const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 	const label = document.querySelector<HTMLElement>('[data-theme-label]');
 	const root = document.documentElement;
-	const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-	const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (prefersDark.matches ? 'dark' : 'light');
+	const current = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
 	const sync = () => {
 		const next = current() === 'dark' ? 'light' : 'dark';
 		if (label) label.textContent = next === 'dark' ? 'Dark mode' : 'Light mode';
@@ -39,15 +38,16 @@ const year = new Date().getFullYear();
 	};
 	button?.addEventListener('click', () => {
 		const theme = current() === 'dark' ? 'light' : 'dark';
-		root.dataset.theme = theme;
+		if (theme === 'dark') root.dataset.theme = 'dark';
+		else delete root.dataset.theme;
 		try {
-			localStorage.setItem('theme', theme);
+			if (theme === 'dark') localStorage.setItem('theme', 'dark');
+			else localStorage.removeItem('theme');
 		} catch {}
 		const color = theme === 'dark' ? '#0f172a' : '#ffffff';
 		document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', color));
 		sync();
 	});
-	prefersDark.addEventListener('change', sync);
 	sync();
 </script>
 
