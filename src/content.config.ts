@@ -30,6 +30,7 @@ const guides = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		shortTitle: z.string(), // used in lists and link cards
+		seoTitle: z.string().optional(), // shorter <title> for search results (aim for about 60 characters)
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),

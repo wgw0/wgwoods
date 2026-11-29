@@ -1,11 +1,14 @@
 ---
 title: 'Hacking for MoD (H4MoD): a practical guide from someone who has done it'
 shortTitle: 'Hacking for MoD: a student guide'
-description: 'Practical advice for students on the Hacking for MoD (H4MoD) module: finding interviewees, using the Mission Model Canvas, building a realistic MVP, getting buy-in and writing the report.'
+seoTitle: "Hacking for MoD (H4MoD): a student's practical guide"
+description: 'Advice for students on Hacking for MoD (H4MoD): your first two weeks, finding interviewees, the Mission Model Canvas, a realistic MVP and getting buy-in.'
 pubDate: '2026-11-29'
 faq:
   - q: 'What is Hacking for MoD (H4MoD)?'
     a: 'Hacking for MoD is a university module run by the Common Mission Project, a UK charity. Teams of four or five students take a real problem submitted by someone in the Ministry of Defence (the problem sponsor) and use lean start-up methods to understand it, validate it and propose a solution.'
+  - q: 'What should we do in the first week of Hacking for MoD?'
+    a: 'Rewrite your problem statement as a problem rather than a solution, fill in a first version of the Mission Model Canvas with your best guesses, set up a shared interview log, book time with your problem sponsor, and start interviewing people from your starting list straight away, asking each of them for more names.'
   - q: 'How many interviews do we need?'
     a: 'More than you think. Treat the list of contacts you are given as a starting point, aim for about one interview per team member each week, and ask everyone you interview for three to five more names. Expect two or three of those to turn into interviews.'
   - q: 'Who can we interview apart from the MoD?'
@@ -26,13 +29,43 @@ faq:
 
 I did Hacking for MoD in the final year of my Software Engineering degree at the University of Portsmouth, leading a team of six on a problem from the Defence School of Intelligence. It was the part of my degree I enjoyed most, and students on the module have asked me about it often enough since that I gave a talk to the next cohort and wrote up my advice. This is that advice, tidied up.
 
-It's written for students in the middle of the module: you have your problem, you have your first list of contacts, and you want to know what to do to get a good outcome and a good mark.
+It's written for students starting or in the middle of the module: you have your problem, you have your first list of contacts, and you want to know what to do to get a good outcome and a good mark.
 
 ## What Hacking for MoD is
 
-Hacking for MoD (H4MoD) is run by the [Common Mission Project](https://www.commonmission.uk/), a UK charity, with problems that come from people across the Ministry of Defence. Each problem has one problem sponsor, the person in the MoD who submitted it. Teams of [four or five students](https://www.kcl.ac.uk/dsd/postgraduate/h4mod) use lean start-up methods to understand the problem, check it is the real problem, and work towards a minimum viable product (MVP). The main tool is the Mission Model Canvas, which you keep updating as you learn.
+Hacking for MoD (H4MoD), also called Hacking for Ministry of Defence or Hacking for the MoD, is run by the [Common Mission Project](https://www.commonmission.uk/), a UK charity, with problems that come from people across the Ministry of Defence. It's the UK version of Hacking for Defense, a course first taught at Stanford University in the US. Each problem has one problem sponsor, the person in the MoD who submitted it. Teams of [four or five students](https://www.kcl.ac.uk/dsd/postgraduate/h4mod) use lean start-up methods to understand the problem, check it is the real problem, and work towards a minimum viable product (MVP). The main tools are the Mission Model Canvas and the Value Proposition Canvas, which you keep updating as you learn.
 
 Universities run it in slightly different ways, so check your own module handbook for interview targets, deadlines and funding.
+
+## Key terms
+
+These are the words you'll hear in the first week.
+
+**Problem sponsor.** The person in the MoD who submitted your problem. They're your main contact and usually your first beneficiary.
+
+**Beneficiary.** Anyone who would gain from the problem being solved. That includes the people who use the solution, the sponsor, and the people who have to approve or roll it out.
+
+**Mission Model Canvas.** A one-page version of the Business Model Canvas, adapted for organisations whose aim is a mission rather than profit. Its boxes include beneficiaries, value propositions, buy-in and support, deployment, key partners, key activities, key resources, mission budget and costs, and mission achievement. Each box holds hypotheses that you test through interviews.
+
+**Value Proposition Canvas.** A tool for matching what you offer to a particular beneficiary: the jobs they're trying to do, their pains and the gains they want.
+
+**Minimum viable product (MVP).** The smallest thing you can put in front of people to test whether your solution would work. In H4MoD it's usually a proposal, a prototype or a properly validated problem, not finished software.
+
+**Lean start-up.** A way of working where you test your assumptions with real people quickly and change direction based on what you learn, instead of planning everything up front.
+
+## Your first two weeks
+
+If you're just starting, this is roughly what I'd do first.
+
+1. **Rewrite the problem as a problem.** Read your problem statement closely and restate it as something that is happening and shouldn't be, or something that isn't happening and should. Note any assumptions it makes, and anywhere it already names a solution.
+2. **Fill in a first canvas.** Put your best guesses in every box of the Mission Model Canvas. They will be wrong, and that's fine: they're hypotheses that give your first interviews a purpose.
+3. **Set up an interview log.** A shared spreadsheet with each person's role, the date, what you talked about, what you learned, and who they referred you to. You'll be glad of it when you write the report.
+4. **Book time with your problem sponsor.** Ask what they've already tried, who else feels the problem, who would own a fix, and who they can introduce you to.
+5. **Start interviewing straight away.** Work through your starting list, and end every interview by asking for more names.
+6. **Agree how you'll work as a team.** Talk about everyone's strengths and what kind of work they prefer, and split the work accordingly.
+7. **Ask about a site visit early.** Find out what travel funding is available and whether a visit is possible. Visits to defence sites can take time to arrange.
+
+After that, the sections below cover each part in more detail.
 
 ## What my team did
 
