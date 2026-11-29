@@ -36,7 +36,7 @@ const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;
 		<meta charset="utf-8" />
 		<Analytics page={page} />
 		<BaseHead title={title} description={description} ogImage={ogImage} article={article} jsonLd={jsonLd} />
-		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
 	</head>
 	<body>
 		{

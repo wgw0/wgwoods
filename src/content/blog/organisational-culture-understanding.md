@@ -123,11 +123,11 @@ Models are composed of ‘elements’ that form to create the ‘paradigm’. De
 
 Organisations can conduct assessments of their current culture using models, and identify gaps or misalignments with their strategic goals. From there, they can develop targeted interventions or initiatives with the goal of shifting the culture in a desired direction, whether that be towards innovation, collaboration, efficiency or something else.
 
-![The Cultural Web Model - Gerry Johnson, Kevan Scholes 1992](../../assets/blog/organisational-culture-understanding/image-1.png)
+![The Cultural Web model: the cultural paradigm at the centre, linked to six elements: stories, symbols, power structures, organisational (hierarchy) structures, control systems, and rituals and routines](../../assets/blog/organisational-culture-understanding/cultural-web-model-cultural-paradigm.png)
 
-*The Cultural Web Model - Gerry Johnson, Kevan Scholes 1992*
+*The Cultural Web model (Johnson and Scholes, 1992), with the cultural paradigm at the centre and the six elements that shape it around the outside.*
 
-The ‘Cultural Web Model’ was developed by Johnson and Scholes in 1992, and provides a more effective alternative. It depicts six different elements that combine to form the “paradigm”, what we know as the culture.
+The ‘Cultural Web Model’ was developed by Johnson and Scholes in 1992, and provides a more effective alternative. It depicts six different elements that combine to form the “paradigm”, what we know as the culture. The six elements are stories, symbols, power structures, organisational structures, control systems, and rituals and routines. The cultural paradigm in the middle is the set of assumptions that people in the organisation take for granted, and each element both reflects it and keeps it in place.
 
 By applying these elements to an organisation, it allows for the assessment of six combining factors to understand the form of its culture.
 
