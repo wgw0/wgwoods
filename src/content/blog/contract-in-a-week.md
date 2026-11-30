@@ -2,6 +2,7 @@
 title: 'A contract in a week. Then what?'
 description: 'Defence has made it much faster to sign a contract with a small firm. The slow part was always what the buyer does next.'
 pubDate: '2026-11-30'
+originalUrl: 'https://wgw0.substack.com/p/a-contract-in-a-week-then-what'
 topics: [defence, change]
 ---
 
