@@ -2,6 +2,7 @@
 title: 'Generals who learned in a different war'
 description: 'Digital adoption depends on what senior leaders can imagine asking for, and that depends on when they learned the job'
 pubDate: '2026-12-03'
+originalUrl: 'https://wgw0.substack.com/p/generals-who-learned-in-a-different'
 topics: [defence, change]
 ---
 
