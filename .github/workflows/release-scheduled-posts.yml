@@ -1,12 +1,14 @@
 # Publishes queued posts on their date.
-# Put a finished post in drafts/ with its future pubDate. Each morning this moves any
-# draft whose pubDate is today or earlier into src/content/blog and pushes to main,
-# which triggers the Cloudflare Pages deploy.
+# Put a finished post in drafts/ with its future pubDate. This moves any draft whose
+# pubDate is today or earlier into src/content/blog and pushes to main, which triggers
+# the Cloudflare Pages deploy.
+# GitHub often runs scheduled jobs hours late or skips them when busy, so it tries every
+# hour from 07:17 to 22:17 UTC (off the busy top of the hour). Runs with nothing due do nothing.
 name: Release scheduled posts
 
 on:
   schedule:
-    - cron: '0 7 * * *' # 07:00 UTC daily
+    - cron: '17 7-22 * * *' # hourly, 07:17 to 22:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -40,4 +42,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Release scheduled post(s) for $(date -u +%Y-%m-%d)"
+          git pull --rebase
           git push

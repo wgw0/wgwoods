@@ -28,7 +28,7 @@ This file is the overview. Two topics have their own detailed docs:
 ```
 Markdown in this repo ──push to main──▶ GitHub ──▶ Cloudflare Pages builds with Astro ──▶ wgwoods.co.uk
         ▲                                 │
-        │                                 └── daily GitHub Action releases queued drafts (07:00 UTC)
+        │                                 └── GitHub Action releases queued drafts (hourly from 07:17 UTC)
    you, or Claude Code
 ```
 
@@ -191,7 +191,7 @@ Put the post in `src/content/blog/`, build, commit and push to `main`. Cloudflar
 2. Put its images in `src/assets/blog/<slug>/` as normal.
 3. Commit and push.
 
-Every day at 07:00 UTC, the **Release scheduled posts** GitHub Action (`.github/workflows/release-scheduled-posts.yml`) checks each file in `drafts/`. Any draft whose `pubDate` is today or earlier is moved into `src/content/blog/`, committed by `github-actions[bot]` and pushed, which triggers the normal Cloudflare deploy. It runs on GitHub's servers, so your computer doesn't need to be on.
+Every hour from 07:17 to 22:17 UTC, the **Release scheduled posts** GitHub Action (`.github/workflows/release-scheduled-posts.yml`) checks each file in `drafts/`. Any draft whose `pubDate` is today or earlier is moved into `src/content/blog/`, committed by `github-actions[bot]` and pushed, which triggers the normal Cloudflare deploy. It runs on GitHub's servers, so your computer doesn't need to be on. GitHub often runs scheduled jobs late or skips one when busy, which is why it tries hourly: a post goes out at the first run that works on its date, usually in the morning.
 
 - **To edit a queued post:** change the file in `drafts/` and push before its date.
 - **To cancel or delay one:** delete the file, or move its `pubDate` later.
