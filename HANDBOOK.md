@@ -138,7 +138,7 @@ Listed in `src/data/projects.ts`. Copy an entry and fill it in. The `/projects/`
    - Short `##` section headings in sentence case. The post title is the page's only H1, so `##` keeps the heading levels in order (H1 then H2) for search engines and screen readers. Use `###` only for a sub-section inside a `##` section. Posts before December 2026 use `###`, which still works.
    - Link every fact, figure, quote and study inline, on the words that make the claim, preferably to the primary source (the NAO report, the committee transcript, the paper's DOI). No reference list at the end.
    - Give the strongest counterargument a fair hearing.
-   - End on what you take from it, or a practical test for the reader, not a summary.
+   - Vary the endings. Check how the last three posts end and use a different shape: the argument's final step, an image or callback to the opening, an open question, what to watch next, or (only occasionally) a practical test for the reader. No "A test" or "Conclusion" headings, no summary, no hopeful look at the future.
    - No em dashes, straight quotes, bold used rarely.
 4. **Add images** (next section).
 5. **Build** to check it, then publish or schedule it.
