@@ -6,19 +6,15 @@ originalUrl: 'https://wgw0.substack.com/p/why-does-it-take-a-year-to-join-the'
 topics: [defence, change]
 ---
 
-![A senior RAF officer in ceremonial dress talks to a smiling recruit holding a rifle with fixed bayonet, as other recruits stand in line](../../assets/blog/a-year-to-join-the-raf/raf-halton-graduation-parade-inspection-2019.jpg)
-
-*Air Commodore Frank Clifford inspects recruits at a graduation parade at RAF Halton, April 2019. Photo by Luka Waycott, RAF (Crown copyright, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frank_Clifford_RAF_Halton_.jpg).*
-
 Picture applying for a job in September and being told you'll start the following September. Most people would take another offer in the meantime. For someone joining the Royal Air Force as a regular recruit, that is close to the typical experience.
 
 In a [written answer on 8 September](https://questions-statements.parliament.uk/written-questions/detail/2026-08-28/24688), the Minister for Veterans and People gave the median time from submitting an application to starting basic training, for July 2025 to June 2026. It was 252 days for the Royal Navy, 247 for the Army and 356 for the RAF. The [UK Defence Journal reported it](https://ukdefencejournal.org.uk/raf-recruits-wait-356-days-to-start-training/) the next day.
 
 The question had a second part. It also asked how long recruits wait between their medical assessment and the start of training. The MOD couldn't say, because that data is "not held centrally" in a form that can be compared across the three services. I found that half of the answer more interesting than the headline number.
 
-![A Victorian brick building behind a park, with Army and Royal Air Force signs over the entrance](../../assets/blog/a-year-to-join-the-raf/armed-forces-careers-office-chatham.jpg)
+![A senior RAF officer in ceremonial dress talks to a smiling recruit holding a rifle with fixed bayonet, as other recruits stand in line](../../assets/blog/a-year-to-join-the-raf/raf-halton-graduation-parade-inspection-2019.jpg)
 
-*The Armed Forces Careers Office on Dock Road, Chatham, in September 2025, one of the places an application can begin. Photo by OathOn ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Armed_Forces_Career_Office_on_Dock_Road_viewed_from_The_Paddock_park,_Chatham,_Kent,_England,_29_September_2025.jpg).*
+*Air Commodore Frank Clifford inspects recruits at a graduation parade at RAF Halton, April 2019. Photo by Luka Waycott, RAF (Crown copyright, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Frank_Clifford_RAF_Halton_.jpg).*
 
 ### Where the year goes
 
@@ -61,6 +57,10 @@ One thing the figures can't separate is worth knowing. RAF intake rose [37% in t
 There is a fair argument that none of this is a crisis. Medical and security standards exist for good reasons, especially for people who will work on aircraft or with classified material. Many applicants also choose to defer, to finish a course or work their notice, and that isn't a system failure.
 
 The bigger point is that the overall numbers are improving. In the year to June 2026, 14,500 people joined the regular forces and 13,050 left. On [17 November](https://questions-statements.parliament.uk/written-questions/detail/2026-11-04/40916) the minister said intake now exceeds outflow for the first time in several years. The RAF's regular strength grew by 840, more than the Navy (440) and the Army (170) combined. The service with the longest wait grew the most.
+
+![A Victorian brick building behind a park, with Army and Royal Air Force signs over the entrance](../../assets/blog/a-year-to-join-the-raf/armed-forces-careers-office-chatham.jpg)
+
+*The Armed Forces Careers Office on Dock Road, Chatham, in September 2025, one of the places an application can begin. Photo by OathOn ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Armed_Forces_Career_Office_on_Dock_Road_viewed_from_The_Paddock_park,_Chatham,_Kent,_England,_29_September_2025.jpg).*
 
 I take that seriously. But intake measures what the system produces, and the wait measures what each candidate goes through. The first can improve while the second gets worse, and the cost of the gap shows up in people who don't appear in either number.
 
