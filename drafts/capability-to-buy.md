@@ -7,7 +7,7 @@ topics: [defence, change]
 
 Picture a household that decides to double its renovation budget. A new kitchen and a loft conversion. In the same month it lets go of the person who manages the builders: the one who writes the brief, compares the quotes, chases the plasterer and notices when the joists are the wrong size. The money is there. There's just nobody left to turn it into a house.
 
-I kept thinking of that while reading the National Audit Office's report on the [Affordability of the Defence Investment Plan](https://www.nao.org.uk/reports/affordability-of-the-defence-investment-plan/), published on 25 November. I've already used the same report to write about [why honest people sign off optimistic numbers](/blog/why-honest-people-sign-off-optimistic-numbers/). This post is about a different part of it: whether the MoD has the people to spend the money at all.
+I kept thinking of that while reading the National Audit Office's report on the [Affordability of the Defence Investment Plan](https://www.nao.org.uk/reports/affordability-of-the-defence-investment-plan/), published on 25 November. I've already used the same report to write about [why honest people sign off optimistic numbers](/blog/why-honest-people-sign-off-optimistic-numbers/). This post is about a different part of it, whether the MoD has the people to spend the money at all.
 
 ### What the NAO actually found
 
