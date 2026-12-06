@@ -219,7 +219,7 @@ Scheduled releases only publish to the site. Substack is still a separate step f
 
 All the visual rules are in [DESIGN.md](DESIGN.md). In short:
 
-- White page, navy type, gold accent. Light mode is the default; visitors can switch to dark with the footer toggle (the choice is remembered in their browser).
+- White page, navy type, gold accent. Dark mode is the default; visitors can switch to light with the footer toggle (the choice is remembered in their browser).
 - Playfair Display for headings, Inter for body text and navigation, JetBrains Mono for dates and metadata. The fonts are self-hosted through `@fontsource` packages, so nothing loads from Google.
 - Gold marks things and never fills them. Gold text uses the darker bronze `--accent` to pass contrast checks.
 - One featured element per page. Motion is kept to a fade-in on load and the reading progress bar, and respects reduced-motion settings.

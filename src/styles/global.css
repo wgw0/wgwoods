@@ -1,19 +1,19 @@
 /*
   Design tokens for wgwoods.co.uk. See DESIGN.md for the reasoning.
-  White page, navy type, gold accent. Light is the default for everyone; visitors can switch to dark with the footer toggle.
+  Navy page, off-white type, gold accent. Dark is the default for everyone; visitors can switch to light with the footer toggle.
 */
 
 :root {
-	/* Colour roles: white page, navy type, gold accent */
-	--canvas: #ffffff;
-	--surface: #f8fafc;
-	--ink: #0f172a;
-	--ink-soft: #475569;
-	--rule: #e2e8f0;
-	--accent: #7f6420; /* bronze: gold that is safe for text on white */
-	--accent-strong: #5f4a17;
-	--gold: #c5a880; /* decorative only: rules, markers, bars */
-	--selection: #f1e6cc;
+	/* Colour roles: navy page, off-white type, gold accent (dark, the default) */
+	--canvas: #0f172a;
+	--surface: #1e293b;
+	--ink: #f8fafc;
+	--ink-soft: #94a3b8;
+	--rule: #334155;
+	--accent: #d4af37;
+	--accent-strong: #e6c869;
+	--gold: #c5a880;
+	--selection: #3d3520;
 
 	/* Type */
 	--font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
@@ -44,22 +44,22 @@
 	--page: 46rem;
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-	color-scheme: light;
+	color-scheme: dark;
 }
 
-/* Dark colours: only when the visitor picks dark with the footer toggle (data-theme on <html>).
-   Everyone else gets light, whatever their device setting. */
-:root[data-theme='dark'] {
-	--canvas: #0f172a;
-	--surface: #1e293b;
-	--ink: #f8fafc;
-	--ink-soft: #94a3b8;
-	--rule: #334155;
-	--accent: #d4af37;
-	--accent-strong: #e6c869;
-	--gold: #c5a880;
-	--selection: #3d3520;
-	color-scheme: dark;
+/* Light colours: only when the visitor picks light with the footer toggle (data-theme on <html>).
+   Everyone else gets dark, whatever their device setting. */
+:root[data-theme='light'] {
+	--canvas: #ffffff;
+	--surface: #f8fafc;
+	--ink: #0f172a;
+	--ink-soft: #475569;
+	--rule: #e2e8f0;
+	--accent: #7f6420; /* bronze: gold that is safe for text on white */
+	--accent-strong: #5f4a17;
+	--gold: #c5a880; /* decorative only: rules, markers, bars */
+	--selection: #f1e6cc;
+	color-scheme: light;
 }
 *,
 *::before,
