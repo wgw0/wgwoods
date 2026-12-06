@@ -13,7 +13,9 @@ const person = await personSchema();
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const [latest, ...rest] = posts;
+// A post marked `featured: true` takes the big card; otherwise the newest post does.
+const latest = posts.find((post) => post.data.featured) ?? posts[0];
+const rest = posts.filter((post) => post !== latest);
 
 // The card uses the post's hero image, or failing that the first image in the post.
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/blog/**/*.{jpg,jpeg,png,webp}', {
@@ -33,7 +35,7 @@ const cardImage = latest.data.heroImage ?? (firstImagePath ? images[`../assets/$
 	</section>
 
 	<section aria-labelledby="latest">
-		<h2 id="latest" class="section-title">Latest briefing</h2>
+		<h2 id="latest" class="section-title">{latest.data.featured ? 'Featured briefing' : 'Latest briefing'}</h2>
 		<a class="briefing" data-link-location="home_latest" href={`/blog/${latest.id}/`}>
 			{
 				cardImage && (

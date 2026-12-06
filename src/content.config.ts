@@ -21,6 +21,8 @@ const blog = defineCollection({
 			topics: z.array(z.enum(topicSlugs)).default([]),
 			// A talk id from src/data/talks.ts, shown as a slide viewer at the end of the post
 			talk: z.string().optional(),
+			// Keeps the post in the big card on the home page, above newer posts, until the flag is removed
+			featured: z.boolean().default(false),
 		}),
 });
 

@@ -1,8 +1,9 @@
 ---
-title: 'Upper Echelons Theory: Why Teams Think Like Their Leaders'
+title: 'Why do teams think like their leaders?'
 description: 'Why do organisations end up thinking like the people who run them? Upper echelons theory, the research behind it, and what I have seen in Defence'
 pubDate: '2026-12-12'
 topics: [defence, change]
+featured: true
 ---
 
 Early in *War and Peace*, Nikolai Rostov tells two fellow officers about his first battle. He sets out to describe exactly what happened, which is that his horse was shot from under him, he fell, and he ran from the French, throwing his pistol at the nearest one. What he tells them is a story about charging a French square and cutting his way in. Tolstoy says that is how people who have been in a battle usually describe it, ["as they would like it to have been"](https://www.gutenberg.org/ebooks/2600). Without noticing, Nikolai has slipped into the version of war he expected to find.
