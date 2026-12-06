@@ -5,7 +5,7 @@ import { topicSlugs } from './data/topics';
 
 const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+	loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
@@ -26,7 +26,7 @@ const blog = defineCollection({
 
 // Standalone guides at /guides/<id>/: practical, search-friendly pages kept out of the post list.
 const guides = defineCollection({
-	loader: glob({ base: './src/content/guides', pattern: '**/*.{md,mdx}' }),
+	loader: glob({ base: './src/content/guides', pattern: '**/*.md' }),
 	schema: z.object({
 		title: z.string(),
 		shortTitle: z.string(), // used in lists and link cards
