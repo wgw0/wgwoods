@@ -49,6 +49,10 @@ Markets act as though this is true. In November 2026 Nvidia's co-founder Jensen 
 
 What a leader asks for matters as much as what they announce. When Rupert Pearce, the National Armaments Director, told MPs his organisation now takes "problem sets rather than requirement sets", which I wrote about in a post on [why honest people sign off optimistic numbers](/blog/why-honest-people-sign-off-optimistic-numbers/), he was changing what everyone beneath him starts from. Choosing what to measure works the same way. Innovation schemes tend to report contracts placed and competitions run, because those are [the easiest numbers to count](/blog/the-valley-of-death-revisited/), and whatever the top chooses to count becomes what everyone else looks at.
 
+![Portrait of General Sir Roly Walker in camouflage uniform and beret, smiling, against a plain brown background](../../assets/blog/upper-echelons-theory/general-sir-roly-walker-chief-of-the-general-staff-2024.png)
+
+*General Sir Roly Walker, Chief of the General Staff, 2024. His target of doubling the Army's lethality in three years told the whole organisation what to count. British Army photo (Crown copyright, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)), via Wikimedia Commons.*
+
 ## How managers shape their teams' thinking
 
 Most people don't feel the top of the organisation directly. They feel it through their line manager. The same filter works one level down, and it decides what reaches a team and whether people feel safe to engage with it.
