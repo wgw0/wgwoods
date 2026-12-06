@@ -2,6 +2,7 @@
 title: 'Why does it take a year to join the RAF?'
 description: 'Recruitment is a pipeline, and nobody can yet see the whole of it'
 pubDate: '2026-12-06'
+originalUrl: 'https://wgw0.substack.com/p/why-does-it-take-a-year-to-join-the'
 topics: [defence, change]
 ---
 
