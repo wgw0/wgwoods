@@ -1,6 +1,6 @@
 ---
 title: 'Upper Echelons Theory: Why Teams Think Like Their Leaders'
-description: 'Why do organisations end up thinking like the people who run them? What the research says, and what I have seen in Defence'
+description: 'Why do organisations end up thinking like the people who run them? Upper echelons theory, the research behind it, and what I have seen in Defence'
 pubDate: '2026-12-12'
 topics: [defence, change]
 ---
