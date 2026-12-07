@@ -71,7 +71,9 @@ const cardImage = latest.data.heroImage ?? (firstImagePath ? images[`../assets/$
 
 <style>
 	.intro {
-		padding-block: var(--space-12) var(--space-16);
+		/* Bottom is smaller than the top so the visible gap below the intro matches the gap above
+		   the heading, once the next section's margin is added. */
+		padding-block: var(--space-12) var(--space-8);
 		animation: arrive 800ms var(--ease-out) both;
 	}
 	.intro h1 {
