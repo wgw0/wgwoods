@@ -20,7 +20,7 @@ The Strategic Suppliers list is a Cabinet Office designation. It’s a small gro
 
 It’s not static, either. BAE Systems and Thales only rejoined the list in 2021, having dropped off it previously. The classification reflects how central a supplier currently is to a department.
 
-And even within defence specifically, the concentration is real but not absolute. Tussell’s own tracker found that in 2025 the top five MoD suppliers by value accounted for a bit over 29% of total MoD procurement spend. Significant, but well short of a monopoly. It’s also worth noting that just 5% of the MoD’s direct spend currently goes to SMEs, a separate but related story about how hard the department is to break into if you’re not already a large, established contractor.
+And even within defence specifically, the concentration is real but not absolute. Tussell’s own tracker found that in 2025 the top five MoD suppliers by value accounted for a bit over 29% of total MoD procurement spend. Significant, but well short of a monopoly. It’s also worth noting that just 5% of the MoD’s direct spend currently goes to SMEs, [a separate but related story](/blog/the-valley-of-death-revisited/) about how hard the department is to break into if you’re not already a large, established contractor.
 
 So, with that framing out of the way, who are these five, and what do they actually build?
 
