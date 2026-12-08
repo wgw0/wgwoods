@@ -1,0 +1,79 @@
+---
+// Topic filter chips, shared by the Writing page and the topic pages so they sit in
+// exactly the same place on both. The current topic is filled in; clicking it again
+// (or "All") goes back to all writing.
+import { type TopicSlug, topics, topicSlugs } from '../data/topics';
+
+interface Props {
+	current?: TopicSlug;
+}
+const { current } = Astro.props;
+---
+
+<nav class="topic-nav" aria-label="Filter writing by topic">
+	<span class="meta">Browse by topic</span>
+	<a href="/blog/" aria-current={current ? undefined : 'page'}>All</a>
+	{
+		topicSlugs.map((t) =>
+			t === current ? (
+				<a href="/blog/" aria-current="page" title="Clear filter: show all writing">
+					{topics[t].name}
+					<span class="clear" aria-hidden="true">×</span>
+					<span class="sr-only">(selected, show all writing)</span>
+				</a>
+			) : (
+				<a href={`/blog/topics/${t}/`}>{topics[t].name}</a>
+			),
+		)
+	}
+</nav>
+
+<style>
+	.topic-nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+		margin-top: var(--space-6);
+	}
+	.meta {
+		color: var(--ink-soft);
+		margin-right: var(--space-1);
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		line-height: 1.6;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--accent);
+		padding: 0.3em 0.8em;
+		border: 1px solid var(--gold);
+		border-radius: 999px;
+		transition:
+			background-color 150ms var(--ease-out),
+			color 150ms var(--ease-out);
+	}
+	a:hover {
+		background: color-mix(in srgb, var(--gold) 18%, transparent);
+		color: var(--accent);
+	}
+	a[aria-current='page'] {
+		background: var(--gold);
+		color: #0f172a;
+		font-weight: 600;
+	}
+	a[aria-current='page']:hover {
+		background: var(--accent-strong);
+		color: #0f172a;
+	}
+	.clear {
+		font-size: 1.25em;
+		line-height: 1;
+		margin-right: -0.15em;
+	}
+</style>

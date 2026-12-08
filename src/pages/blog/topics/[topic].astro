@@ -1,8 +1,10 @@
 ---
-// One page per topic, listing the posts tagged with it.
+// One page per topic, listing the posts tagged with it. Laid out like the Writing page
+// (same heading and topic bar, in the same place) so picking a topic reads as a filter.
 import type { GetStaticPaths } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
 import PostList from '../../../components/PostList.astro';
+import TopicNav from '../../../components/TopicNav.astro';
 import { SITE_TITLE } from '../../../consts';
 import { type TopicSlug, topics, topicSlugs } from '../../../data/topics';
 import Base from '../../../layouts/Base.astro';
@@ -19,7 +21,7 @@ export const getStaticPaths = (async () => {
 const { topic, posts } = Astro.props as { topic: TopicSlug; posts: CollectionEntry<'blog'>[] };
 const { name, description } = topics[topic];
 const url = `${SITE_ORIGIN}/blog/topics/${topic}/`;
-const others = topicSlugs.filter((t) => t !== topic);
+const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
 ---
 
 <Base
@@ -39,42 +41,46 @@ const others = topicSlugs.filter((t) => t !== topic);
 		},
 	]}
 >
-	<p class="crumb"><a href="/blog">Writing</a> / Topic</p>
-	<h1>{name}</h1>
-	<p class="lede">{description}</p>
-	<p class="count meta">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
-	<PostList posts={posts} dateFormat="short" />
-	<p class="others">
-		Also see {others.map((t, i) => (
-			<>
-				{i > 0 && ', '}
-				<a href={`/blog/topics/${t}/`}>{topics[t].name}</a>
-			</>
-		))}, or <a href="/blog">all writing</a>.
+	<h1>Writing<span class="sr-only">: {name}</span></h1>
+	<TopicNav current={topic} />
+	<p class="filter-note">
+		<span class="meta">{posts.length} {posts.length === 1 ? 'post' : 'posts'} in {name}</span>
+		<span class="desc">{description}</span>
 	</p>
+	{
+		years.map((year) => (
+			<section aria-labelledby={`y${year}`}>
+				<h2 id={`y${year}`} class="numeric">{year}</h2>
+				<PostList posts={posts.filter((post) => post.data.pubDate.getFullYear() === year)} dateFormat="short" />
+			</section>
+		))
+	}
+	<p class="all"><a href="/blog/">See all writing</a></p>
 </Base>
 
 <style>
-	.crumb {
-		font-family: var(--font-mono);
-		font-size: var(--step--2);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ink-soft);
-		margin-bottom: var(--space-3);
+	.filter-note {
+		display: grid;
+		gap: var(--space-1);
+		margin-top: var(--space-8);
+		padding-left: var(--space-4);
+		border-left: 2px solid var(--gold);
 	}
-	.lede {
-		margin-top: var(--space-4);
+	.filter-note .meta {
+		color: var(--accent);
+	}
+	.desc {
+		color: var(--ink-soft);
+	}
+	section {
+		margin-top: var(--space-8);
+	}
+	h2 {
+		margin-bottom: var(--space-4);
 		color: var(--ink-soft);
 		font-size: var(--step-1);
-		max-width: 52ch;
 	}
-	.count {
-		margin: var(--space-8) 0 var(--space-4);
-		color: var(--ink-soft);
-	}
-	.others {
+	.all {
 		margin-top: var(--space-10);
-		color: var(--ink-soft);
 	}
 </style>
