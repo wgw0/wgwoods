@@ -1,0 +1,23 @@
+# Builds the site on every push to main, so a post or queued draft with bad frontmatter
+# (for example missing or unknown topics) shows as a failed check and GitHub emails you.
+# Without this, a bad push only fails the Cloudflare Pages deploy, which nobody is told about.
+# The build checks drafts/ too: see the drafts collection in src/content.config.ts.
+name: Check posts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx astro build

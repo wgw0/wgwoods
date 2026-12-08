@@ -105,7 +105,7 @@ title: 'Why do honest people sign off numbers they don''t believe?'
 description: 'One-line subtitle, shown under the title and in link previews'
 pubDate: '2026-11-27'
 originalUrl: 'https://wgw0.substack.com/p/...'   # optional: the Substack copy
-topics: [procurement, innovation]                # optional: 1-3 slugs from src/data/topics.ts
+topics: [procurement, innovation]                # required: 1-3 slugs from src/data/topics.ts
 updatedDate: '2026-12-01'                        # optional: shown when a post is revised
 talk: accu-2024                                  # optional: a talk id from src/data/talks.ts
 ---
@@ -115,7 +115,7 @@ YAML single-quoted strings escape an apostrophe by doubling it (`don''t`).
 
 ### Topics
 
-Defined in `src/data/topics.ts`: `procurement` (Procurement & industry), `innovation` (Innovation & adoption), `leadership` (Leadership & culture), `people` (People & skills), `incentives` (Rules & incentives), `theory` (Organisational theory) and `strategy` (Strategy & security). Each gets its own page at `/blog/topics/<slug>/`. Give a post one to three of them. Topics are meant to be shared across posts, so only add a new one once at least three posts would use it; add the entry in `topics.ts`, and a post using a slug that isn't listed fails the build. The old broad topics, `change` and `defence`, redirect to `/blog/` in `public/_redirects`.
+Defined in `src/data/topics.ts`: `procurement` (Procurement & industry), `innovation` (Innovation & adoption), `leadership` (Leadership & culture), `people` (People & skills), `incentives` (Rules & incentives), `theory` (Organisational theory) and `strategy` (Strategy & security). Each gets its own page at `/blog/topics/<slug>/`. Every post needs one to three of them, picked for what the post is mainly about rather than everything it mentions. The build enforces this for published posts and for queued posts in `drafts/` alike: a post with no topics, more than three, a repeat or a slug that isn't in `topics.ts` fails the build, and the error lists the valid slugs. Drafts are checked by a `drafts` collection in `src/content.config.ts` that reads only their frontmatter and is never shown on the site, so a bad tag is caught when the draft is pushed, not on its release day. The "Check posts" GitHub Action builds every push to `main` and emails you if it fails. Topics are meant to be shared across posts, so only add a new one once at least three posts would use it; add the entry in `topics.ts`, and a post using a slug that isn't listed fails the build. The old broad topics, `change` and `defence`, redirect to `/blog/` in `public/_redirects`.
 
 ### Guides
 
@@ -256,7 +256,7 @@ A typical run: `/defence-ideas`, pick the ideas you like, say when each should g
 
 ## Troubleshooting
 
-- **Build fails on frontmatter:** check the date format (`'YYYY-MM-DD'`), that `topics` only uses slugs from `src/data/topics.ts`, that `originalUrl` is a full URL, and that apostrophes in single-quoted strings are doubled.
+- **Build fails on frontmatter:** the error names the file (a `drafts →` entry means a queued post). Check the date format (`'YYYY-MM-DD'`), that `topics` lists one to three slugs from `src/data/topics.ts`, that `originalUrl` is a full URL, and that apostrophes in single-quoted strings are doubled.
 - **Build fails with an image error:** the path in the post doesn't match a real file. Paths are `../../assets/blog/<slug>/<file>` and are case-sensitive on Cloudflare.
 - **`sharp` or other native module errors:** dependencies were installed with an older Node. Reinstall with `npx -y -p node@22 npm install`.
 - **A scheduled post didn't appear:** in GitHub, open Actions and check the "Release scheduled posts" run for that morning. If it moved the file but the site didn't update, check the Cloudflare Pages deployments list. You can re-run the workflow by hand.
