@@ -2,7 +2,7 @@
 title: 'Why can you see a nuclear base on Google Maps?'
 description: 'The fence was never the secret. What needs protecting lives in people''s routines, which makes nuclear security an organisational problem'
 pubDate: '2026-12-15'
-topics: [defence, change]
+topics: [strategy, leadership, incentives]
 ---
 
 If you open Google Maps and look at the Gare Loch, north-west of Glasgow, you can see [HMNB Clyde](https://en.wikipedia.org/wiki/HMNB_Clyde) at Faslane, home of the UK's nuclear-armed submarines. It shows up in satellite view like anywhere else. There's a public road along the edge of the loch, and people live on the other side of the water.

@@ -105,7 +105,7 @@ title: 'Why do honest people sign off numbers they don''t believe?'
 description: 'One-line subtitle, shown under the title and in link previews'
 pubDate: '2026-11-27'
 originalUrl: 'https://wgw0.substack.com/p/...'   # optional: the Substack copy
-topics: [defence, change]                        # optional: slugs from src/data/topics.ts
+topics: [procurement, innovation]                # optional: 1-3 slugs from src/data/topics.ts
 updatedDate: '2026-12-01'                        # optional: shown when a post is revised
 talk: accu-2024                                  # optional: a talk id from src/data/talks.ts
 ---
@@ -115,7 +115,7 @@ YAML single-quoted strings escape an apostrophe by doubling it (`don''t`).
 
 ### Topics
 
-Defined in `src/data/topics.ts` (currently `change` and `defence`). Each gets its own page at `/blog/topics/<slug>/`. To add a topic, add an entry there; a post using a slug that isn't listed fails the build.
+Defined in `src/data/topics.ts`: `procurement` (Procurement & industry), `innovation` (Innovation & adoption), `leadership` (Leadership & culture), `people` (People & skills), `incentives` (Rules & incentives), `theory` (Organisational theory) and `strategy` (Strategy & security). Each gets its own page at `/blog/topics/<slug>/`. Give a post one to three of them. Topics are meant to be shared across posts, so only add a new one once at least three posts would use it; add the entry in `topics.ts`, and a post using a slug that isn't listed fails the build. The old broad topics, `change` and `defence`, redirect to `/blog/` in `public/_redirects`.
 
 ### Guides
 

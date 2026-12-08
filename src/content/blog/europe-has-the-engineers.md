@@ -2,7 +2,7 @@
 title: 'Europe has the engineers. So why is Ukraine still waiting on Washington?'
 description: 'The missile gap is less about technology than about the organisations that turn designs into stockpiles'
 pubDate: '2026-11-24'
-topics: [defence, change]
+topics: [procurement, people, strategy]
 originalUrl: 'https://wgw0.substack.com/p/europe-has-the-engineers-so-why-is'
 ---
 

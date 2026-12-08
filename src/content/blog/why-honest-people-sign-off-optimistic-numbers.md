@@ -2,7 +2,7 @@
 title: 'Why do honest people sign off numbers they don''t believe?'
 description: 'Over-optimistic defence costings are less about individuals than about what the approval system rewards'
 pubDate: '2026-11-27'
-topics: [defence, change]
+topics: [incentives, procurement]
 originalUrl: 'https://wgw0.substack.com/p/why-do-honest-people-sign-off-numbers'
 ---
 

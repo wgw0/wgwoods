@@ -3,7 +3,7 @@ title: 'The Valley of Death, Revisited'
 description: 'What happens when big companies try to let small ones in'
 pubDate: '2026-08-08'
 updatedDate: '2026-11-28'
-topics: [defence, change]
+topics: [innovation, procurement]
 originalUrl: 'https://wgw0.substack.com/p/the-valley-of-death-revisited'
 ---
 

@@ -3,7 +3,7 @@ title: 'A contract in a week. Then what?'
 description: 'Defence has made it much faster to sign a contract with a small firm. The slow part was always what the buyer does next.'
 pubDate: '2026-11-30'
 originalUrl: 'https://wgw0.substack.com/p/a-contract-in-a-week-then-what'
-topics: [defence, change]
+topics: [procurement, innovation]
 ---
 
 Within a few days of each other this month, two NATO officials described how fast the alliance can now buy from small companies. Ryan Benitez, chief commercial officer of NATO's DIANA accelerator, told the Atlantic Future Forum in Oslo that DIANA can put a startup on contract ["not in a year, not in a month, but in a week if we have to"](https://ukdefencejournal.org.uk/natos-diana-says-it-can-put-startups-on-contract-in-a-week/). Nikos Loutas, NATO's director of innovation, then described the alliance's new counter-drone marketplace to journalists in İzmir: pre-competed products, fixed prices, and ["you can get a contract done in 24 hours"](https://ukdefencejournal.org.uk/nato-counter-drone-marketplace-offers-24-hour-contracts/).

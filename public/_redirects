@@ -3,3 +3,7 @@
 # without breaking printed QR codes.
 /linkedin  https://www.linkedin.com/in/w-woods/  302
 /li        https://www.linkedin.com/in/w-woods/  302
+
+# Old broad blog topics, replaced by specific ones in December 2026.
+/blog/topics/change/   /blog/  301
+/blog/topics/defence/  /blog/  301

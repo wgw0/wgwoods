@@ -3,7 +3,7 @@ title: 'Generals who learned in a different war'
 description: 'Digital adoption depends on what senior leaders can imagine asking for, and that depends on when they learned the job'
 pubDate: '2026-12-03'
 originalUrl: 'https://wgw0.substack.com/p/generals-who-learned-in-a-different'
-topics: [defence, change]
+topics: [leadership, innovation, people]
 ---
 
 What did you learn in your first ten years of work that you still assume is true? How long a decision should take, perhaps, or who you have to persuade before anything moves. Very little of it was taught on purpose. Most of it soaked in from the conditions you happened to be working in, and it tends to stay put long after those conditions have gone.
