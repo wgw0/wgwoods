@@ -2,6 +2,7 @@
 title: 'You can''t buy capability without the capability to buy'
 description: 'The MoD plans to spend far more on equipment. The NAO found the people who buy it are already stretched, and that cost targets are changing who does the work'
 pubDate: '2026-12-09'
+originalUrl: 'https://wgw0.substack.com/p/you-cant-buy-capability-without-the'
 topics: [procurement, people, incentives]
 ---
 
@@ -49,8 +50,6 @@ Efficiency pressure also has value in its own right. Large organisations rarely 
 
 Both points hold, but the NAO's evidence limits them. NADG reported that its ability "to recruit or buy in external assistance" has continued to tighten, and that delays to productivity investments, such as digital tooling, mean less of the reduced staffing is being offset. So contractors are a partial answer at best, and the productivity gains that would justify a smaller workforce haven't fully arrived yet.
 
-### A test for any efficiency target
-
-What I take from this is a simple question to ask of any efficiency target, in defence or anywhere else: what will it make people do?
+### What a target makes people do
 
 A target describes an outcome. The people under it decide the behaviour, and they will usually choose the cheapest route to the number. If the cheapest route is to swap a civil servant for a more expensive officer, or to let a procurement team shrink just as its workload is about to grow, the target will be met and the purpose behind it missed. The household in my opening could hit its savings goal by letting the project manager go. It would still end up paying more for a kitchen that arrives late.
