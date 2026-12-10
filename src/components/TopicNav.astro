@@ -28,14 +28,44 @@ const { current } = Astro.props;
 		)
 	}
 	</div>
+	<div class="track" data-topic-track aria-hidden="true" hidden><span class="thumb"></span></div>
 </nav>
 
 <script>
-	// On narrow screens the chips scroll sideways: bring the selected one into view.
+	// On narrow screens the chips scroll sideways. Bring the selected one into view, fade
+	// whichever edge has more chips beyond it, and move a thin bar to show how far along
+	// the row you are. The bar is decorative (aria-hidden): the row itself is the control.
 	const row = document.querySelector<HTMLElement>('[data-topic-chips]');
-	const selected = row?.querySelector<HTMLElement>('[aria-current="page"]');
-	if (row && selected && row.scrollWidth > row.clientWidth) {
-		row.scrollLeft = selected.offsetLeft - row.offsetLeft - 16;
+	const track = document.querySelector<HTMLElement>('[data-topic-track]');
+	const thumb = track?.querySelector<HTMLElement>('.thumb');
+
+	if (row && track && thumb) {
+		const selected = row.querySelector<HTMLElement>('[aria-current="page"]');
+		if (selected && row.scrollWidth > row.clientWidth) {
+			row.scrollLeft = selected.offsetLeft - row.offsetLeft - 16;
+		}
+
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const max = row.scrollWidth - row.clientWidth;
+			const overflows = max > 1;
+			track.hidden = !overflows;
+			row.dataset.fade = !overflows ? 'none' : row.scrollLeft <= 1 ? 'end' : row.scrollLeft >= max - 1 ? 'start' : 'both';
+			if (!overflows) return;
+			const ratio = row.clientWidth / row.scrollWidth;
+			const progress = row.scrollLeft / max;
+			thumb.style.width = `${ratio * 100}%`;
+			// translate is a percentage of the thumb's own width: the furthest it can go is (1/ratio - 1) widths
+			thumb.style.transform = `translateX(${progress * (1 / ratio - 1) * 100}%)`;
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+
+		row.addEventListener('scroll', schedule, { passive: true });
+		new ResizeObserver(schedule).observe(row);
+		update();
 	}
 </script>
 
@@ -57,21 +87,35 @@ const { current } = Astro.props;
 		align-items: center;
 		gap: var(--space-2) var(--space-3);
 	}
-	/* Phones: label on its own line, chips in one row that scrolls sideways, faded at the right edge. */
+	.track {
+		display: none;
+	}
+	/* Phones: label on its own line, chips in one row that scrolls sideways. The edge with more
+	   chips beyond it fades out, and a thin bar underneath shows how far along the row you are. */
 	@media (max-width: 40rem) {
 		.topic-nav {
 			flex-direction: column;
 			align-items: flex-start;
 		}
 		.chips {
+			--fade: var(--space-8);
 			flex-wrap: nowrap;
 			gap: var(--space-2);
 			width: 100%;
 			overflow-x: auto;
+			overscroll-behavior-x: contain;
 			scrollbar-width: none;
-			padding-right: var(--space-8);
-			mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
-			-webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+			/* without JavaScript the right edge fades, as there are always more chips to the right */
+			mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+		}
+		.chips[data-fade='none'] {
+			mask-image: none;
+		}
+		.chips[data-fade='start'] {
+			mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+		}
+		.chips[data-fade='both'] {
+			mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 		}
 		.chips::-webkit-scrollbar {
 			display: none;
@@ -79,6 +123,26 @@ const { current } = Astro.props;
 		.chips a {
 			flex: none;
 			white-space: nowrap;
+		}
+		.track {
+			display: block;
+			position: relative;
+			width: 100%;
+			height: 2px;
+			margin-top: var(--space-1);
+			border-radius: 2px;
+			background: var(--rule);
+			overflow: hidden;
+		}
+		.track[hidden] {
+			display: none;
+		}
+		.thumb {
+			position: absolute;
+			inset: 0 auto 0 0;
+			border-radius: 2px;
+			background: var(--gold);
+			will-change: transform;
 		}
 	}
 	a {
