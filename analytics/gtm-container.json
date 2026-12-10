@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-11-24 13:00:00",
+  "exportTime": "2026-12-10 19:10:00",
   "containerVersion": {
     "path": "accounts/6407663102/containers/288543791/versions/0",
     "accountId": "6407663102",
@@ -236,6 +236,81 @@
                     "value": "{{DLV - percent_read}}"
                   }
                 ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "tool_name"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - tool_name}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "question_id"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - question_id}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "question_number"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - question_number}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "answer"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - answer}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "tool_result"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - tool_result}}"
+                  }
+                ]
               }
             ]
           },
@@ -303,7 +378,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(article_progress|select_content|social_click|contact_click|file_download|subscribe_view|subscribe_interaction)$"
+                "value": "^(article_progress|select_content|social_click|contact_click|file_download|subscribe_view|subscribe_interaction|tool_view|tool_start|tool_answer|tool_complete|tool_result_click)$"
               }
             ]
           }
@@ -811,6 +886,126 @@
                 ]
               }
             ]
+          }
+        ]
+      },
+      {
+        "accountId": "6407663102",
+        "containerId": "288543791",
+        "variableId": "24",
+        "name": "DLV - tool_name",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "tool_name"
+          }
+        ]
+      },
+      {
+        "accountId": "6407663102",
+        "containerId": "288543791",
+        "variableId": "25",
+        "name": "DLV - question_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "question_id"
+          }
+        ]
+      },
+      {
+        "accountId": "6407663102",
+        "containerId": "288543791",
+        "variableId": "26",
+        "name": "DLV - question_number",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "question_number"
+          }
+        ]
+      },
+      {
+        "accountId": "6407663102",
+        "containerId": "288543791",
+        "variableId": "27",
+        "name": "DLV - answer",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "answer"
+          }
+        ]
+      },
+      {
+        "accountId": "6407663102",
+        "containerId": "288543791",
+        "variableId": "28",
+        "name": "DLV - tool_result",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "tool_result"
           }
         ]
       }

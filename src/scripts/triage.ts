@@ -1,6 +1,11 @@
 // Problem finder for guides: turns a <div data-triage> into a yes/no walk-through that ends on a
 // type of problem, with a link down to that type's paragraph in the guide. Does nothing if the page
 // has no [data-triage] box. The box's own text is the fallback when JavaScript is off.
+//
+// Analytics (see ANALYTICS.md): tool_view, tool_start, tool_answer, tool_complete and
+// tool_result_click, all with tool_name from the box's data-triage value.
+
+import { track } from './track';
 
 type Result = { type: string; who: string };
 type Question = { q: string; yes: string | Result; no: string | Result };
@@ -121,10 +126,29 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, text?: s
 	return e;
 }
 
+/** A result's type as a stable analytics value, e.g. "Recruitment and retention" -> "recruitment_and_retention". */
+const resultId = (res: Result) => (res.type === '' ? 'no_match' : res.type.toLowerCase().replace(/[^a-z]+/g, '_').replace(/_+$/, ''));
+
 function mount(box: HTMLElement) {
 	const intro = Array.from(box.children) as HTMLElement[];
 	const history: string[] = [];
 	box.setAttribute('aria-live', 'polite');
+	const toolName = box.dataset.triage || 'problem_finder';
+	const send = (event: string, params: Record<string, string | number> = {}) => track(event, { tool_name: toolName, ...params });
+
+	// Seen: half the box in view, once per page view.
+	if ('IntersectionObserver' in window) {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((en) => en.isIntersecting)) {
+					send('tool_view');
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.5 },
+		);
+		io.observe(box);
+	}
 
 	const button = (label: string, onClick: () => void, cls = 'triage-btn') => {
 		const b = el('button', cls, label);
@@ -144,31 +168,57 @@ function mount(box: HTMLElement) {
 
 	const showIntro = () => {
 		history.length = 0;
-		render(intro.map((c) => c.cloneNode(true) as HTMLElement), [button('Start', () => go('people'))]);
+		render(
+			intro.map((c) => c.cloneNode(true) as HTMLElement),
+			[
+				button('Start', () => {
+					send('tool_start');
+					go('people');
+				}),
+			],
+		);
 	};
 
 	const go = (id: string) => {
 		history.push(id);
 		const node = nodes[id];
+		const step = history.length;
 		const label = el('span', 'triage-label', 'Problem finder');
-		label.append(el('span', 'triage-steps', `· question ${history.length}`));
-		const answer = (next: string | Result) => () => (typeof next === 'string' ? go(next) : finish(next));
+		label.append(el('span', 'triage-steps', `· question ${step}`));
+		const answered = (answer: string) => send('tool_answer', { question_id: id, question_number: step, answer });
+		const answer = (value: 'yes' | 'no', next: string | Result) => () => {
+			answered(value);
+			typeof next === 'string' ? go(next) : finish(next);
+		};
 		const back = () => {
+			answered('back');
 			history.pop();
 			const prev = history.pop();
 			prev ? go(prev) : showIntro();
 		};
 		render(
 			[label, el('p', 'triage-title', node.q)],
-			[button('Yes', answer(node.yes)), button('No', answer(node.no)), button('Back', back, 'triage-link triage-push'), button('Start again', showIntro, 'triage-link')],
+			[
+				button('Yes', answer('yes', node.yes)),
+				button('No', answer('no', node.no)),
+				button('Back', back, 'triage-link triage-push'),
+				button('Start again', () => (answered('start_again'), showIntro()), 'triage-link'),
+			],
 		);
 		focusFirst();
 	};
 
 	const finish = (res: Result) => {
+		const result = resultId(res);
+		send('tool_complete', { tool_result: result, question_number: history.length });
 		const back = () => {
+			send('tool_answer', { question_id: 'result', question_number: history.length + 1, answer: 'back' });
 			const prev = history.pop();
 			prev ? go(prev) : showIntro();
+		};
+		const startAgain = () => {
+			send('tool_answer', { question_id: 'result', question_number: history.length + 1, answer: 'start_again' });
+			showIntro();
 		};
 		if (res.type === '') {
 			render(
@@ -177,7 +227,7 @@ function mount(box: HTMLElement) {
 					el('p', 'triage-title', "You've probably misunderstood the problem"),
 					el('p', 'triage-text', 'Go back to your problem statement, take out the military language and any solution you were handed with it, and ask what is actually going wrong. Then try again, and take it to your mentors if it still doesn\'t fit.'),
 				],
-				[button('Start again', showIntro), button('Back', back, 'triage-link triage-push')],
+				[button('Start again', startAgain), button('Back', back, 'triage-link triage-push')],
 			);
 			focusFirst();
 			return;
@@ -185,6 +235,7 @@ function mount(box: HTMLElement) {
 		const more = el('p', 'triage-more');
 		const link = el('a', '', `Read the ideas for ${res.type.toLowerCase()} problems`);
 		link.href = `#${slug(res.type)}`;
+		link.addEventListener('click', () => send('tool_result_click', { tool_result: result }));
 		more.append(link);
 		render(
 			[
@@ -193,7 +244,7 @@ function mount(box: HTMLElement) {
 				el('p', 'triage-text', `Start with: ${res.who} Problems often span two types, so go back and check whether another answer could also have been yes.`),
 				more,
 			],
-			[button('Start again', showIntro), button('Back', back, 'triage-link triage-push')],
+			[button('Start again', startAgain), button('Back', back, 'triage-link triage-push')],
 		);
 		focusFirst();
 	};

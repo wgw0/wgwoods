@@ -15,7 +15,9 @@ those pushes into GA4 events.
 - `src/components/Analytics.astro`: page-context push plus the GTM loader, first thing in `<head>`.
   Only renders in production builds (`astro build` / `astro preview`), never in `astro dev`.
 - `src/layouts/Base.astro`: works out `page_type`, adds the `<noscript>` iframe, loads the event script.
+- `src/scripts/track.ts`: the `track()` dataLayer push every event script uses.
 - `src/scripts/analytics.ts`: click, read-depth and subscribe-embed events.
+- `src/scripts/triage.ts`: the problem finder's `tool_*` events.
 - `public/bjass/index.html`: static page with its own copy of the snippet (`page_type: tool`).
 - `analytics/gtm-container.json`: the GTM tags, trigger and variables as an import file. If you
   change GTM, export the container and replace this file so the repo stays the source of truth.
@@ -92,6 +94,29 @@ a value from one event can't carry over into the next.
 | `file_download` | Click on an `<a download>` link (QR code SVG) | `file_name`, `file_extension`, `link_url`, `link_location` |
 | `subscribe_view` | Substack sign-up embed is half in view | `link_location` |
 | `subscribe_interaction` | Visitor clicks into the Substack embed | `link_location` |
+| `tool_view` | A guide's problem finder is half in view, once per page view | `tool_name` |
+| `tool_start` | Start clicked | `tool_name` |
+| `tool_answer` | Yes, No, Back or Start again clicked | `tool_name`, `question_id`, `question_number`, `answer` |
+| `tool_complete` | A result is shown | `tool_name`, `tool_result`, `question_number` |
+| `tool_result_click` | Click on the result's "Read the ideas for…" link | `tool_name`, `tool_result` |
+
+### Problem finder (`tool_*` events)
+
+The yes/no walk-through in `src/scripts/triage.ts`, in the Hacking for MoD guide's "Who to talk to"
+section.
+
+- `tool_name`: the box's `data-triage` value, `problem_finder` when empty.
+- `question_id`: the question's key in `triage.ts` (`people`, `recruit`, `skills`, `info`, `buy` and
+  so on), or `result` for Back or Start again on the result screen.
+- `question_number`: how many questions deep the visitor is (1 = the first). On `tool_complete`, the
+  number of questions it took.
+- `answer`: `yes`, `no`, `back` or `start_again`.
+- `tool_result`: the problem type in snake case, e.g. `recruitment_and_retention`,
+  `digital_or_process`, or `no_match` when every answer was no.
+
+Funnel: `tool_view` → `tool_start` → `tool_complete` → `tool_result_click`. Drop-off by question:
+`tool_answer` by `question_id` and `answer`. If the questions change, keep the keys stable or the
+old and new data won't line up.
 
 `link_location` comes from the nearest `data-link-location` attribute (`header`, `footer`,
 `home_intro`, `home_latest`, `home_more`, `post_list`, `article_body`, `article_origin`, `article_author`, `article_talk`, `article_footer`,
@@ -113,14 +138,15 @@ GA4 enhanced measurement still runs on top (page views, scrolls, outbound clicks
   data** (a Google Tag: Event Settings variable with `content_group`, `page_type`, the `article_*`
   fields and `traffic_type`).
 
-To add an event: push it with `track()` in `analytics.ts`, add its name to the trigger regex, and
+To add an event: push it with `track()` from `track.ts`, add its name to the trigger regex, and
 add any new params to the event tag and a `DLV -` variable.
 
 ## GA4 admin
 
 - Event data retention: 14 months.
 - Event-scoped custom dimensions: `page_type`, `article_id`, `article_publish_date`,
-  `article_reading_minutes`, `link_location`, `social_network`, `contact_method`, `percent_read`.
+  `article_reading_minutes`, `link_location`, `social_network`, `contact_method`, `percent_read`,
+  `tool_name`, `question_id`, `question_number`, `answer`, `tool_result`.
   (`content_type`, `content_id`, `link_url`, `link_text`, `file_name`, `file_extension` are built in.)
 - Key events: mark `contact_click` and `subscribe_interaction` once they show under
   Admin > Events > Recent events.
