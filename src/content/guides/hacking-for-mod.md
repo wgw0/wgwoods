@@ -91,6 +91,12 @@ People who aren't directly involved in your problem can still give you useful co
 
 No problem is 100% unique. Your sponsor's organisation is one of thousands in the country, and plenty of others have dealt with something similar. These are the places I'd look, starting closest to your problem and working outwards.
 
+<div class="triage" data-triage>
+<span class="triage-label">Problem finder</span>
+<p class="triage-title">Not sure what type of problem you have?</p>
+<p class="triage-text">Answer a few yes or no questions and this will point you to the right ideas below.</p>
+</div>
+
 ### Work through the canvas
 
 A good way to spot gaps is to look at your Mission Model Canvas and ask who you've spoken to for each box. Most teams interview plenty of beneficiaries and end users and almost nobody else. The boxes people forget are often the ones that decide whether your solution happens:
@@ -136,7 +142,7 @@ A good way to spot gaps is to look at your Mission Model Canvas and ask who you'
 
 **Operations problems.** Common in medium and large organisations, usually involving duplicated effort and slow systems. Talk to manufacturing, logistics or large service companies about how they cut waste, and look at process improvement methods such as lean. A solution like this is strategic, so you will need senior buy-in.
 
-If your problem doesn't fit any of these, you've probably misunderstood it! A problem that looks unique is usually a familiar one described in the sponsor's own terms. Go back to your problem statement, strip out the military language and any solution you were handed with it, and ask what is actually going wrong. Are people leaving? Is information getting lost? Is something taking too long, or is nobody sure who owns it? Once you can say what type of problem it is, find the closest category above (it may be two). Then brainstorm which other organisations face something like it, and ask your academic and industry mentors who they know.
+If your problem doesn't fit any of these, you've probably misunderstood it! A problem that looks unique is usually a familiar one described in the sponsor's own terms. Go back to your problem statement, strip out the military language and any solution you were handed with it, and ask what is actually going wrong. Are people leaving? Is information getting lost? Is something taking too long, or is nobody sure who owns it? Once you can say what type of problem it is, find the closest category above (it may be two). The problem finder at the top of this section can help. Then brainstorm which other organisations face something like it, and ask your academic and industry mentors who they know.
 
 ### Use desk research to find names
 
