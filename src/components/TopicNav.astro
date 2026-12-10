@@ -12,6 +12,7 @@ const { current } = Astro.props;
 
 <nav class="topic-nav" aria-label="Filter writing by topic">
 	<span class="meta">Browse by topic</span>
+	<div class="chips" data-topic-chips>
 	<a href="/blog/" aria-current={current ? undefined : 'page'}>All</a>
 	{
 		topicSlugs.map((t) =>
@@ -26,7 +27,17 @@ const { current } = Astro.props;
 			),
 		)
 	}
+	</div>
 </nav>
+
+<script>
+	// On narrow screens the chips scroll sideways: bring the selected one into view.
+	const row = document.querySelector<HTMLElement>('[data-topic-chips]');
+	const selected = row?.querySelector<HTMLElement>('[aria-current="page"]');
+	if (row && selected && row.scrollWidth > row.clientWidth) {
+		row.scrollLeft = selected.offsetLeft - row.offsetLeft - 16;
+	}
+</script>
 
 <style>
 	.topic-nav {
@@ -39,6 +50,36 @@ const { current } = Astro.props;
 	.meta {
 		color: var(--ink-soft);
 		margin-right: var(--space-1);
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+	}
+	/* Phones: label on its own line, chips in one row that scrolls sideways, faded at the right edge. */
+	@media (max-width: 40rem) {
+		.topic-nav {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.chips {
+			flex-wrap: nowrap;
+			gap: var(--space-2);
+			width: 100%;
+			overflow-x: auto;
+			scrollbar-width: none;
+			padding-right: var(--space-8);
+			mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+			-webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-8)), transparent);
+		}
+		.chips::-webkit-scrollbar {
+			display: none;
+		}
+		.chips a {
+			flex: none;
+			white-space: nowrap;
+		}
 	}
 	a {
 		display: inline-flex;
