@@ -68,6 +68,16 @@ filter (Admin > Data collection > Data filters). Two ways a visit is marked:
 
 Excluded data is gone for good, so leave the filter on only while this is how you want it.
 
+## Automated browsers
+
+Pages don't load GTM at all when the browser says it's automated: `navigator.webdriver` is true, or
+the user agent contains `HeadlessChrome`, `Chrome-Lighthouse` or `PhantomJS`. Scrapers and testing
+tools built on headless Chrome, Puppeteer, Playwright or Selenium then send nothing to GA4. Bots
+that disguise themselves still get through; in GA4 they tend to show 0s engagement, 800x600 or
+1280x720 screens, data-centre cities (Ashburn, Boardman, Council Bluffs) and Chrome versions ending
+`.0.0.0`. The same check is in `public/bjass/index.html`. When testing tracking with an automation
+tool, expect no tags to fire.
+
 ## Events
 
 Each event is pushed as `{ event, ...params }` and then the same keys are pushed as `undefined`, so

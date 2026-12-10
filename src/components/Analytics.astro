@@ -28,6 +28,11 @@ const src = GTM_PATH ? `${GTM_PATH}/?id=` : 'https://www.googletagmanager.com/gt
 {
 	enabled && (
 		<script is:inline define:vars={{ gtmId: GTM_ID, page, src }}>
+			// Automated browsers (scrapers, headless Chrome, Lighthouse) get no tracking at all, so
+			// they never reach GA4. Bots that hide that they're automated still get through.
+			var automated =
+				navigator.webdriver === true || /HeadlessChrome|Chrome-Lighthouse|PhantomJS/.test(navigator.userAgent);
+			if (!automated) {
 			// Internal traffic: visit any page with ?internal=1 once per browser to mark it as ours
 			// (?internal=0 undoes it). Anything not on the live domain, e.g. a localhost preview, is
 			// always internal. GA4's Internal Traffic data filter drops hits with traffic_type=internal.
@@ -58,6 +63,7 @@ const src = GTM_PATH ? `${GTM_PATH}/?id=` : 'https://www.googletagmanager.com/gt
 				j.src = src + i + dl;
 				f.parentNode.insertBefore(j, f);
 			})(window, document, 'script', 'dataLayer', gtmId);
+			}
 		</script>
 	)
 }
