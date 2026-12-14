@@ -33,6 +33,8 @@ const blog = defineCollection({
 			originalUrl: z.string().url().optional(),
 			// 1-3 topic slugs from src/data/topics.ts (required)
 			topics: topicsField,
+			// Extra search terms for the Writing page, on top of those found in src/data/keywords.ts
+			keywords: z.array(z.string()).optional(),
 			// A talk id from src/data/talks.ts, shown as a slide viewer at the end of the post
 			talk: z.string().optional(),
 			// Keeps the post in the big card on the home page, above newer posts, until the flag is removed
@@ -62,6 +64,7 @@ const drafts = defineCollection({
 		pubDate: z.coerce.date(),
 		originalUrl: z.string().url().optional(),
 		topics: topicsField,
+		keywords: z.array(z.string()).optional(),
 		talk: z.string().optional(),
 		featured: z.boolean().optional(),
 	}),

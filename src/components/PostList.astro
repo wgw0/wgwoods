@@ -1,23 +1,39 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { keywordsFor } from '../data/keywords';
+import { topics } from '../data/topics';
 import FormattedDate from './FormattedDate.astro';
 interface Props {
 	posts: (CollectionEntry<'blog'> | CollectionEntry<'guides'>)[];
 	dateFormat?: 'long' | 'short';
 	base?: string; // URL prefix for each item, e.g. '/guides'
+	// Writing hub: label each post with its topics and tag it so the page's script can filter the list
+	showTopics?: boolean;
 }
-const { posts, dateFormat = 'long', base = '/blog' } = Astro.props;
+const { posts, dateFormat = 'long', base = '/blog', showTopics = false } = Astro.props;
 // Guides have a shorter title for lists
+// Everything the hub's search box looks at for a post: title, description, topic names and keywords
+const searchText = (post: CollectionEntry<'blog'>) =>
+	[post.data.title, post.data.description, ...post.data.topics.map((t) => topics[t].name), ...keywordsFor(post)]
+		.join(' ')
+		.toLowerCase();
 const listTitle = (post: Props['posts'][number]) => ('shortTitle' in post.data ? post.data.shortTitle : post.data.title);
 ---
 
 <ul class="posts" data-link-location="post_list">
 	{
 		posts.map((post) => (
-			<li>
+			<li
+				data-post={showTopics ? '' : undefined}
+				data-topics={showTopics && 'topics' in post.data ? post.data.topics.join(' ') : undefined}
+				data-search={showTopics && 'topics' in post.data ? searchText(post as CollectionEntry<'blog'>) : undefined}
+			>
 				<a href={`${base}/${post.id}/`}>
 					<span class="title">{listTitle(post)}</span>
 					<span class="description">{post.data.description}</span>
+					{showTopics && 'topics' in post.data && (
+						<span class="topics">{post.data.topics.map((t) => topics[t].name).join(' · ')}</span>
+					)}
 				</a>
 				<FormattedDate date={post.data.pubDate} format={dateFormat} />
 			</li>
@@ -29,6 +45,7 @@ const listTitle = (post: Props['posts'][number]) => ('shortTitle' in post.data ?
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		border-top: 1px solid var(--rule);
 	}
 	li {
 		display: grid;
@@ -38,8 +55,9 @@ const listTitle = (post: Props['posts'][number]) => ('shortTitle' in post.data ?
 		padding-block: var(--space-6);
 		border-bottom: 1px solid var(--rule);
 	}
-	li:first-child {
-		border-top: 1px solid var(--rule);
+	/* the writing hub hides posts that don't match the filter */
+	li[hidden] {
+		display: none;
 	}
 	a {
 		text-decoration: none;
@@ -61,6 +79,14 @@ const listTitle = (post: Props['posts'][number]) => ('shortTitle' in post.data ?
 		text-decoration-color: var(--gold);
 	}
 	.description {
+		color: var(--ink-soft);
+	}
+	.topics {
+		margin-top: var(--space-1);
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--ink-soft);
 	}
 	time {

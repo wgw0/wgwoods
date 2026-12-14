@@ -25,12 +25,13 @@ const firstImagePath = latest.body?.match(/!\[[^\]]*\]\(\.\.\/\.\.\/assets\/([^)
 const cardImage = latest.data.heroImage ?? (firstImagePath ? images[`../assets/${firstImagePath}`]?.default : undefined);
 ---
 
-<Base title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={[websiteSchema, person]}>
+<Base title={`${SITE_TITLE} | UK defence, people and organisational change`} description={SITE_DESCRIPTION} jsonLd={[websiteSchema, person]}>
 	<section class="intro" data-link-location="home_intro">
 		<h1>I write about defence, people and how organisations change.</h1>
 		<p>
-			I'm William Woods, a Senior Analyst. My lens is defence and security, what makes
-			transformation stick amid geopolitics and procurement. <a href="/about">More about me</a>.
+			I'm William Woods, a Senior Analyst who writes about how UK defence organisations buy, staff, lead and
+			change. My lens is what makes transformation stick amid geopolitics and procurement.<br />
+			<a href="/about/">More about me</a> or <a href="/scope/">what I cover</a>.
 		</p>
 	</section>
 

@@ -82,6 +82,10 @@ Tracking (GTM and GA4) never loads in `npm run dev`, so testing locally doesn't 
 | Home page | `src/pages/index.astro` |
 | About page | `src/pages/about.astro` |
 | Writing page and topic pages | `src/pages/blog/index.astro`, `src/pages/blog/topics/[topic].astro` |
+| Scope page (what the site covers, audience, sourcing) at `/scope/` | `src/pages/scope.astro` |
+| Extra search terms for the Writing page (organisations, programmes, ideas) | `src/data/keywords.ts` |
+| Breadcrumb trails | `src/components/Breadcrumbs.astro`, trails for fixed pages in `src/layouts/Base.astro` |
+| RSS feed at `/rss.xml` | `src/pages/rss.xml.ts` |
 | How a single post is laid out | `src/layouts/BlogPost.astro` |
 | Header, footer, author box, post list | `src/components/` |
 | Colours, fonts, spacing, all CSS | `src/styles/global.css` |
@@ -107,6 +111,7 @@ pubDate: '2026-11-27'
 originalUrl: 'https://wgw0.substack.com/p/...'   # optional: the Substack copy
 topics: [procurement, innovation]                # required: 1-3 slugs from src/data/topics.ts
 updatedDate: '2026-12-01'                        # optional: shown when a post is revised
+keywords: [Typhoon, Ukraine]                     # optional: extra search terms for the Writing page
 talk: accu-2024                                  # optional: a talk id from src/data/talks.ts
 ---
 ```
@@ -116,6 +121,14 @@ YAML single-quoted strings escape an apostrophe by doubling it (`don''t`).
 ### Topics
 
 Defined in `src/data/topics.ts`: `procurement` (Procurement & industry), `innovation` (Innovation & adoption), `leadership` (Leadership & culture), `people` (People & skills), `incentives` (Rules & incentives), `theory` (Organisational theory) and `strategy` (Strategy & security). Each gets its own page at `/blog/topics/<slug>/`. Every post needs one to three of them, picked for what the post is mainly about rather than everything it mentions. The build enforces this for published posts and for queued posts in `drafts/` alike: a post with no topics, more than three, a repeat or a slug that isn't in `topics.ts` fails the build, and the error lists the valid slugs. Drafts are checked by a `drafts` collection in `src/content.config.ts` that reads only their frontmatter and is never shown on the site, so a bad tag is caught when the draft is pushed, not on its release day. The "Check posts" GitHub Action builds every push to `main` and emails you if it fails. Topics are meant to be shared across posts, so only add a new one once at least three posts would use it; add the entry in `topics.ts`, and a post using a slug that isn't listed fails the build. The old broad topics, `change` and `defence`, redirect to `/blog/` in `public/_redirects`.
+
+### The Writing page, search and breadcrumbs
+
+`/blog/` is a hub rather than a plain list. A numbered topic index sits under a search box, folded away by default, and picking a topic or typing filters the full list in place. Without JavaScript the topics are ordinary links to their own pages, and the whole list is always in the page for search engines. A filtered view can be shared as `/blog/#procurement`.
+
+**What search matches.** Each post's title, description, topic names and keywords. Keywords are found automatically: `src/data/keywords.ts` lists organisations, programmes and ideas with their other spellings (for example `['Ministry of Defence', 'MOD', 'MoD']`), and a post matches an entry if its body uses any of the names. Every name then becomes searchable, so "ministry of defence" finds a post that only says "MOD". A new post that mentions an organisation not on the list won't match it until you add a line there, or give that post its own `keywords: [...]` in the frontmatter. Search also forgives typos: when nothing on the page starts with a word you typed, it falls back to close spellings (one slip for words of four to seven letters, two for longer ones), and the status line says "close to" instead of "matching".
+
+**Breadcrumbs.** Every page except the home page, 404 and utility pages has a trail ("Home / Writing / Post title") above the heading, and the same trail is published to search engines as `BreadcrumbList` data. Posts, topic pages and guides pass their own trail to `Base.astro` with a `crumbs` prop. The fixed pages (Writing, About, Guides, What I write about) are listed in `fixedTrails` in `Base.astro`. A step can also change with the page the reader came from: `/scope/` sits under Writing, but shows About when you arrive from the About page and drops the middle step when you arrive from the home page. Add a `fromPage` entry to a step to do the same elsewhere.
 
 ### Guides
 
@@ -237,6 +250,7 @@ The full specification, the GTM container setup (exported to `analytics/gtm-cont
 - **Short links** are in `public/_redirects`, served by Cloudflare: `/linkedin` and `/li` go to LinkedIn. They use 302 (temporary) redirects on purpose, so a destination can change later without breaking printed QR codes.
 - **QR code:** `/qr/` and `/qr-linkedin.svg` generate a QR code for the `/linkedin` short link. The `/qr/` page is kept out of the sitemap.
 - **Small apps** can live as plain files under `public/`, for example `public/bjass/` (the blackjack assistant), which loads the same GTM container.
+- **RSS feed:** `/rss.xml` lists every post, newest first, with its topics as categories, and is advertised in the head of every page. It is built from the blog collection, so new posts appear on release with no extra step. Guides are left out.
 - **Sitemap and search:** `@astrojs/sitemap` builds the sitemap, filtered in `astro.config.mjs` to leave out `/projects`, `/qr/` and the 404 page. `public/robots.txt` points search engines at it.
 - **Site-wide settings** such as the name, description, and GitHub, LinkedIn and Substack URLs are in `src/consts.ts`.
 

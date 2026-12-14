@@ -1,0 +1,116 @@
+---
+// The trail at the top of a page: where it sits in the site, however the reader got there.
+// Home is always the first step, so pages only list the steps after it. The last step is the
+// current page and isn't a link. Base.astro also turns the trail into BreadcrumbList data.
+export interface Crumb {
+	name: string;
+	href?: string; // leave out for the current page
+	// For a page reachable from several places: what this step becomes when the reader arrived from
+	// the page at that path (no trailing slash), or null to drop the step. Applied in the browser
+	// from the referrer; without it, or without JavaScript, the step stays as written here.
+	fromPage?: Record<string, Crumb | null>;
+}
+
+interface Props {
+	crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+const trail: Crumb[] = [{ name: 'Home', href: '/' }, ...crumbs];
+---
+
+{
+	crumbs.length > 0 && (
+		<nav class="crumbs" aria-label="Breadcrumb" data-link-location="breadcrumbs">
+			<ol>
+				{trail.map((crumb, i) => (
+					<li
+						class:list={{ current: i === trail.length - 1 }}
+						data-from-page={crumb.fromPage ? JSON.stringify(crumb.fromPage) : undefined}
+					>
+						{crumb.href && i < trail.length - 1 ? (
+							<a href={crumb.href}>{crumb.name}</a>
+						) : (
+							<span aria-current="page">{crumb.name}</span>
+						)}
+					</li>
+				))}
+			</ol>
+		</nav>
+	)
+}
+
+<script>
+	// Make the trail follow how the reader got here. A step with `data-from-page` is swapped for the
+	// page they came from (or removed), when that page is on this site and the step lists it.
+	const here = (path: string) => path.replace(/\/+$/, '') || '/';
+	const arrived = document.referrer ? new URL(document.referrer, location.href) : null;
+	if (arrived && arrived.origin === location.origin) {
+		const from = here(arrived.pathname);
+		for (const li of document.querySelectorAll<HTMLElement>('.crumbs [data-from-page]')) {
+			try {
+				const options = JSON.parse(li.dataset.fromPage ?? '{}') as Record<string, { name: string; href?: string } | null>;
+				if (!(from in options)) continue;
+				const swap = options[from];
+				const link = li.querySelector('a');
+				if (!swap) li.remove();
+				else if (link) {
+					link.textContent = swap.name;
+					if (swap.href) link.setAttribute('href', swap.href);
+				}
+			} catch {}
+		}
+	}
+</script>
+
+<style>
+	.crumbs {
+		margin-bottom: var(--space-6);
+	}
+	ol {
+		display: flex;
+		min-width: 0;
+		align-items: baseline;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+		flex: none;
+	}
+	li + li::before {
+		content: '/';
+		color: var(--gold);
+	}
+	a {
+		color: var(--ink-soft);
+		text-decoration: none;
+		transition: color 150ms var(--ease-out);
+	}
+	a:hover {
+		color: var(--accent);
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-underline-offset: 0.22em;
+	}
+	/* the current page can be a long post title: it takes the space left and is cut with an ellipsis */
+	.current {
+		flex: 0 1 auto;
+		min-width: 0;
+		color: var(--ink);
+	}
+	.current span {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+</style>

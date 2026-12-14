@@ -1,9 +1,11 @@
 ---
 import Analytics, { type PageData } from '../components/Analytics.astro';
 import BaseHead from '../components/BaseHead.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { GTM_ID } from '../consts';
+import { SITE_ORIGIN } from '../lib/person';
 
 interface Props {
 	title: string;
@@ -14,14 +16,42 @@ interface Props {
 	pageData?: Partial<PageData>; // extra dataLayer page fields, e.g. article details
 	article?: { published: Date; modified?: Date; tags?: string[] };
 	jsonLd?: Record<string, unknown>[];
+	crumbs?: Crumb[]; // steps after Home; left out, they are worked out from the address for the main pages
 }
-const { title, description, noindex, ogImage, pageType, pageData, article, jsonLd } = Astro.props;
+const { title, description, noindex, ogImage, pageType, pageData, article, jsonLd, crumbs } = Astro.props;
 
 // page_type for the dataLayer, worked out from the path unless the page sets one.
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const inferredType =
 	path === '/' ? 'home' : path === '/blog' ? 'blog_index' : path.startsWith('/blog/') ? 'blog_post' : path.slice(1).replace(/\//g, '_');
 const type = pageType ?? inferredType;
+
+// Breadcrumbs. Pages with their own titles (posts, topics, guides) pass them in; the fixed pages
+// are listed here. The home page, 404 and utility pages have no trail.
+const fixedTrails: Record<string, Crumb[]> = {
+	'/blog': [{ name: 'Writing' }],
+	// Normally under Writing, but follows the reader from the About page or the home page
+	'/scope': [
+		{ name: 'Writing', href: '/blog/', fromPage: { '/about': { name: 'About', href: '/about/' }, '/': null } },
+		{ name: 'What I write about' },
+	],
+	'/about': [{ name: 'About' }],
+	'/guides': [{ name: 'Guides' }],
+};
+const trail = crumbs ?? fixedTrails[path] ?? [];
+// Search engines get the same trail, with the last step pointing at this page
+const breadcrumbNode = trail.length
+	? {
+			'@type': 'BreadcrumbList',
+			itemListElement: [{ name: 'Home', href: '/' }, ...trail].map((c, i, all) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				name: c.name,
+				item: new URL(i === all.length - 1 ? Astro.url.pathname : (c.href ?? '/'), SITE_ORIGIN).href,
+			})),
+		}
+	: null;
+const graph = breadcrumbNode ? [...(jsonLd ?? []), breadcrumbNode] : jsonLd;
 const page: PageData = {
 	page_type: type,
 	content_group: type === 'blog_post' || type === 'blog_index' || type === 'topic' || type === 'guide' || type === 'guide_index' ? 'writing' : type === 'home' ? 'home' : 'site',
@@ -35,7 +65,7 @@ const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;
 	<head>
 		<meta charset="utf-8" />
 		<Analytics page={page} />
-		<BaseHead title={title} description={description} ogImage={ogImage} article={article} jsonLd={jsonLd} />
+		<BaseHead title={title} description={description} ogImage={ogImage} article={article} jsonLd={graph} />
 		<meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
 	</head>
 	<body>
@@ -54,6 +84,7 @@ const gtmEnabled = Boolean(GTM_ID) && import.meta.env.PROD;
 		<a class="skip sr-only" href="#content">Skip to content</a>
 		<Header />
 		<main id="content" class="page">
+			<Breadcrumbs crumbs={trail} />
 			<slot />
 		</main>
 		<Footer />

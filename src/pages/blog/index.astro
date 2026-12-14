@@ -1,9 +1,14 @@
 ---
+// The Writing hub. A numbered topic index sits above the full list of posts. Without
+// JavaScript each topic is a link to its own page; with it, picking a topic (or typing in
+// the search box) filters the list in place. The list itself is always the complete,
+// crawlable set of posts.
 import { getCollection } from 'astro:content';
 import PostList from '../../components/PostList.astro';
-import TopicNav from '../../components/TopicNav.astro';
 import { SITE_TITLE } from '../../consts';
+import { topics, topicSlugs } from '../../data/topics';
 import Base from '../../layouts/Base.astro';
+import { PERSON_ID, SITE_ORIGIN, websiteSchema } from '../../lib/person';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -11,93 +16,464 @@ const posts = (await getCollection('blog')).sort(
 
 const guides = (await getCollection('guides')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
+const rows = [
+	{ slug: 'all', name: 'All writing', description: 'Every post, newest first.', count: posts.length },
+	...topicSlugs.map((slug) => ({
+		slug,
+		name: topics[slug].name,
+		description: topics[slug].description,
+		count: posts.filter((p) => p.data.topics.includes(slug)).length,
+	})),
+];
+
+const description =
+	'Writing by William Woods on how UK defence organisations buy, staff, lead and change, covering procurement, people, leadership and organisational change.';
 ---
 
-<Base title={`Writing | ${SITE_TITLE}`} description="Writing by William Woods on change and transformation, and defence.">
+<Base
+	title={`Writing | ${SITE_TITLE}`}
+	description={description}
+	jsonLd={[
+		websiteSchema,
+		{
+			'@type': 'CollectionPage',
+			'@id': `${SITE_ORIGIN}/blog/#page`,
+			url: `${SITE_ORIGIN}/blog/`,
+			name: 'Writing',
+			description,
+			author: { '@id': PERSON_ID },
+			isPartOf: { '@id': websiteSchema['@id'] },
+			mainEntity: {
+				'@type': 'ItemList',
+				itemListElement: posts.map((post, i) => ({
+					'@type': 'ListItem',
+					position: i + 1,
+					url: `${SITE_ORIGIN}/blog/${post.id}/`,
+					name: post.data.title,
+				})),
+			},
+		},
+	]}
+>
 	<h1>Writing</h1>
-	<TopicNav />
-	{
-		years.map((year) => (
-			<section aria-labelledby={`y${year}`}>
-				<h2 id={`y${year}`} class="numeric">{year}</h2>
-				<PostList
-					posts={posts.filter((post) => post.data.pubDate.getFullYear() === year)}
-					dateFormat="short"
-				/>
-			</section>
-		))
-	}
+	<p class="lede">
+		Analysis of how UK defence organisations buy, staff, lead and change. Search below, or browse by topic.{' '}
+		<a href="/scope/">What I cover and how I work</a>.
+	</p>
+
+	<section class="hub" data-hub aria-label="Find writing">
+		<div class="tools" data-tools hidden>
+			<label class="sr-only" for="hub-search">Search writing</label>
+			<input
+				id="hub-search"
+				type="search"
+				placeholder="Search titles, descriptions, topics, organisations"
+				autocomplete="off"
+			/>
+		</div>
+
+		<details class="browse" data-browse>
+			<summary>
+				<span class="label">Browse by topic</span>
+				<span class="current" data-current></span>
+			</summary>
+			<ol class="index" data-link-location="hub_topics">
+				{
+					rows.map((row, i) => (
+						<li>
+							<a
+								href={row.slug === 'all' ? '/blog/' : `/blog/topics/${row.slug}/`}
+								data-topic={row.slug}
+								data-name={row.name}
+								aria-current={row.slug === 'all' ? 'true' : undefined}
+							>
+								<span class="num numeric" aria-hidden="true">{String(i).padStart(2, '0')}</span>
+								<span class="text">
+									<span class="name">{row.name}</span>
+									<span class="desc">{row.description}</span>
+								</span>
+								<span class="count numeric">
+									{row.count}
+									<span class="sr-only">{row.count === 1 ? 'post' : 'posts'}</span>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</details>
+
+		<p class="status" data-status role="status" aria-live="polite" hidden>
+			<span data-status-text></span>
+			<button type="button" data-clear>Clear filter</button>
+		</p>
+	</section>
+
+	<div data-results>
+		<PostList posts={posts} dateFormat="short" showTopics />
+		<p class="empty" data-empty hidden>Nothing matches that. Clear the filter to see all writing.</p>
+	</div>
 
 	<section class="guides" id="guides" aria-labelledby="guides-heading" data-link-location="post_list">
 		<div class="guides-head">
 			<h2 id="guides-heading">Guides</h2>
-			<a href="/guides/">All guides</a>
+			<a class="button" href="/guides/">All guides</a>
 		</div>
-		<ul>
-			{
-				guides.map((g) => (
-					<li>
-						<a href={`/guides/${g.id}/`}>
-							<span class="guide-title">{g.data.shortTitle}</span>
-							<span class="guide-desc">{g.data.description}</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
+		<PostList posts={guides} dateFormat="short" base="/guides" />
 	</section>
 </Base>
 
+<script>
+	const hub = document.querySelector<HTMLElement>('[data-hub]');
+	const browse = hub?.querySelector<HTMLDetailsElement>('[data-browse]');
+	const current = hub?.querySelector<HTMLElement>('[data-current]');
+	const tools = hub?.querySelector<HTMLElement>('[data-tools]');
+	const search = hub?.querySelector<HTMLInputElement>('#hub-search');
+	const status = hub?.querySelector<HTMLElement>('[data-status]');
+	const statusText = hub?.querySelector<HTMLElement>('[data-status-text]');
+	const clear = hub?.querySelector<HTMLButtonElement>('[data-clear]');
+	const empty = document.querySelector<HTMLElement>('[data-empty]');
+	const links = [...(hub?.querySelectorAll<HTMLAnchorElement>('[data-topic]') ?? [])];
+	const items = [...document.querySelectorAll<HTMLElement>('li[data-post]')];
+
+	if (hub && browse && current && tools && search && status && statusText && clear && empty && items.length) {
+		tools.hidden = false;
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const names = new Map(links.map((a) => [a.dataset.topic ?? '', a.dataset.name ?? '']));
+		let topic = 'all';
+		let query = '';
+
+		// Typo-tolerant matching. Every word the person types has to match a word in the post's
+		// searchable text. A word matches if a post word starts with it. If nothing on the page does
+		// (the word is probably misspelt), the search falls back to close spellings instead, so
+		// "culyture" or "procurment" still find the right posts. Correct spellings never pick up
+		// near-misses, because the fallback only runs when the exact search finds nothing.
+		const tokens = items.map((li) => [...new Set((li.dataset.search ?? '').split(/[^a-z0-9]+/).filter(Boolean))]);
+
+		// Edit distance where swapping two neighbouring letters counts as one slip ("cutlure")
+		const distance = (a: string, b: string) => {
+			const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+			for (let j = 1; j <= b.length; j++) d[0][j] = j;
+			for (let i = 1; i <= a.length; i++) {
+				for (let j = 1; j <= b.length; j++) {
+					const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+					d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+					if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+						d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+					}
+				}
+			}
+			return d[a.length][b.length];
+		};
+		// Short words have to be exact; longer ones allow one slip, and long ones two. A typed word
+		// can also be the start of a longer one, so only the matching length of each post word counts.
+		const closeTo = (word: string, token: string) => {
+			if (word.length < 4) return false;
+			const slips = word.length >= 8 ? 2 : 1;
+			return (
+				distance(word, token) <= slips ||
+				(token.length > word.length && distance(word, token.slice(0, word.length)) <= slips) ||
+				(token.length > word.length - 1 && distance(word, token.slice(0, word.length - 1)) <= slips)
+			);
+		};
+
+		const apply = (reveal: boolean) => {
+			const words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+			// per word: which posts match it, exactly if anything does, otherwise approximately
+			let approximate = false;
+			const hits = words.map((w) => {
+				const exact = tokens.map((t) => t.some((x) => x.startsWith(w)));
+				if (exact.some(Boolean)) return exact;
+				const close = tokens.map((t) => t.some((x) => closeTo(w, x)));
+				if (close.some(Boolean)) approximate = true;
+				return close;
+			});
+			let shown = 0;
+			items.forEach((li, i) => {
+				const inTopic = topic === 'all' || (li.dataset.topics ?? '').split(' ').includes(topic);
+				li.hidden = !(inTopic && hits.every((h) => h[i]));
+				if (!li.hidden) shown++;
+			});
+			for (const a of links) {
+				if (a.dataset.topic === topic) a.setAttribute('aria-current', 'true');
+				else a.removeAttribute('aria-current');
+			}
+			current.textContent = topic === 'all' ? `${items.length} posts` : (names.get(topic) ?? '');
+			const filtered = topic !== 'all' || words.length > 0;
+			status.hidden = !filtered;
+			empty.hidden = shown > 0;
+			if (filtered) {
+				const parts = [`${shown} of ${items.length} posts`];
+				if (topic !== 'all') parts.push(names.get(topic) ?? topic);
+				if (words.length) parts.push(`${approximate ? 'close to' : 'matching'} “${query.trim()}”`);
+				statusText.textContent = parts.join(' · ');
+			}
+			// keep the choice in the address so a filtered view can be shared
+			const hash = topic === 'all' ? '' : `#${topic}`;
+			history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
+			if (reveal && filtered) {
+				// only scroll when the results have been left below the fold
+				const top = status.getBoundingClientRect().top;
+				if (top > window.innerHeight * 0.7 || top < 0) {
+					window.scrollTo({
+						top: window.scrollY + top - 24,
+						behavior: reduceMotion.matches ? 'auto' : 'smooth',
+					});
+				}
+			}
+		};
+
+		for (const a of links) {
+			a.addEventListener('click', (e) => {
+				// let new-tab and modified clicks go to the topic page as normal
+				if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+				e.preventDefault();
+				// choosing the topic that is already selected clears it
+				const next = a.dataset.topic ?? 'all';
+				topic = next === topic ? 'all' : next;
+				browse.open = false; // fold the index away once a choice is made
+				apply(true);
+			});
+		}
+		search.addEventListener('input', () => {
+			query = search.value;
+			apply(false);
+		});
+		clear.addEventListener('click', () => {
+			topic = 'all';
+			query = '';
+			search.value = '';
+			apply(false);
+			search.focus({ preventScroll: true });
+		});
+
+		// open on a topic when the address carries one, e.g. /blog/#procurement
+		apply(false); // fills in the summary line
+		const fromHash = () => {
+			const slug = decodeURIComponent(location.hash.slice(1));
+			if (names.has(slug) && slug !== topic) {
+				topic = slug;
+				apply(false);
+			}
+		};
+		fromHash();
+		window.addEventListener('hashchange', fromHash);
+	}
+</script>
+
 <style>
+	.lede {
+		margin-top: var(--space-4);
+		max-width: var(--measure);
+		color: var(--ink-soft);
+	}
+	.hub {
+		margin-top: var(--space-8);
+	}
+	.browse {
+		margin-top: var(--space-4);
+		border-top: 1px solid var(--rule);
+	}
+	.browse:not([open]) {
+		border-bottom: 1px solid var(--rule);
+	}
+	summary {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-4);
+		padding: var(--space-3);
+		cursor: pointer;
+		list-style: none;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+		transition: background-color 150ms var(--ease-out);
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '+';
+		margin-left: auto;
+		font-size: var(--step-0);
+		line-height: 1;
+		color: var(--accent);
+	}
+	.browse[open] > summary::after {
+		content: '\2212';
+	}
+	summary:hover {
+		background: color-mix(in srgb, var(--gold) 10%, transparent);
+	}
+	summary:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: -2px;
+	}
+	.label {
+		color: var(--ink-soft);
+	}
+	.current {
+		color: var(--ink);
+	}
+	.current:empty {
+		display: none;
+	}
+	.index {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--rule);
+	}
+	.browse[open] {
+		border-bottom: 0;
+	}
+	.index li {
+		border-bottom: 1px solid var(--rule);
+	}
+	.index a {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr auto;
+		align-items: baseline;
+		gap: var(--space-4);
+		padding: var(--space-4) var(--space-3);
+		text-decoration: none;
+		transition:
+			background-color 150ms var(--ease-out),
+			box-shadow 150ms var(--ease-out);
+	}
+	.index a:hover {
+		background: color-mix(in srgb, var(--gold) 10%, transparent);
+	}
+	.index a[aria-current='true'] {
+		box-shadow: inset 2px 0 0 var(--gold);
+		background: color-mix(in srgb, var(--gold) 14%, transparent);
+	}
+	.num,
+	.count {
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: var(--ink-soft);
+	}
+	.index a[aria-current='true'] .num,
+	.index a[aria-current='true'] .count {
+		color: var(--accent);
+	}
+	.text {
+		display: grid;
+		gap: var(--space-1);
+	}
+	.name {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: var(--step-1);
+		line-height: 1.25;
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 150ms var(--ease-out);
+	}
+	.index a:hover .name {
+		text-decoration-color: var(--gold);
+	}
+	.desc {
+		font-size: var(--step--1);
+		color: var(--ink-soft);
+	}
+
+	.tools[hidden],
+	.status[hidden],
+	.empty[hidden] {
+		display: none;
+	}
+	input[type='search'] {
+		width: 100%;
+		padding: var(--space-3) var(--space-4);
+		font: inherit;
+		color: var(--ink);
+		background: var(--surface);
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		transition: border-color 150ms var(--ease-out);
+	}
+	input[type='search']::placeholder {
+		color: var(--ink-soft);
+	}
+	input[type='search']:focus-visible {
+		border-color: var(--gold);
+		outline: 2px solid var(--gold);
+		outline-offset: 2px;
+	}
+	.status {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--space-2) var(--space-4);
+		margin-top: var(--space-4);
+		font-family: var(--font-mono);
+		font-size: var(--step--1);
+		color: var(--ink-soft);
+	}
+	.status button {
+		padding: 0;
+		font: inherit;
+		color: var(--accent);
+		background: none;
+		border: 0;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+		cursor: pointer;
+	}
+	[data-results] {
+		margin-top: var(--space-6);
+	}
+	.empty {
+		padding-block: var(--space-8);
+		color: var(--ink-soft);
+	}
+	@media (max-width: 30rem) {
+		.index a {
+			grid-template-columns: 1.75rem 1fr auto;
+			gap: var(--space-3);
+		}
+	}
+
 	.guides {
 		margin-top: var(--space-16);
 	}
 	.guides-head {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-	}
-	.guides-head a {
-		font-size: var(--step--1);
-	}
-	.guides ul {
-		list-style: none;
-		margin: var(--space-4) 0 0;
-		padding: 0;
-		display: grid;
-		gap: var(--space-4);
-	}
-	.guides a {
-		display: grid;
-		gap: var(--space-1);
-		padding: var(--space-6);
-		border: 1px solid var(--rule);
-		border-top: 2px solid var(--gold);
-		border-radius: 8px;
-		background: var(--surface);
-		text-decoration: none;
-		transition: border-color 150ms var(--ease-out);
-	}
-	.guides a:hover {
-		border-color: var(--gold);
-	}
-	.guide-title {
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: var(--step-2);
-		color: var(--ink);
-	}
-	.guide-desc {
-		color: var(--ink-soft);
-	}
-	section {
-		margin-top: var(--space-12);
-	}
-	h2 {
 		margin-bottom: var(--space-4);
+	}
+	.guides h2 {
 		color: var(--ink-soft);
 		font-size: var(--step-1);
+	}
+	/* outlined like the topic chips: gold edge, no fill */
+	.button {
+		display: inline-flex;
+		align-items: center;
+		font-family: var(--font-mono);
+		font-size: var(--step--2);
+		line-height: 1.6;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--accent);
+		padding: 0.3em 0.9em;
+		border: 1px solid var(--gold);
+		border-radius: 999px;
+		transition:
+			background-color 150ms var(--ease-out),
+			color 150ms var(--ease-out);
+	}
+	.button:hover {
+		background: color-mix(in srgb, var(--gold) 18%, transparent);
+		color: var(--accent);
 	}
 </style>

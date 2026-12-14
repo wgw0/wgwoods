@@ -57,6 +57,10 @@ const person = await personSchema();
 		<div>
 			<h1>About</h1>
 			<div class="prose" data-link-location="about_bio">
+				<p class="identity">
+					William Woods (wgwoods.co.uk) is a Senior Analyst who writes about how UK defence organisations buy,
+					staff, lead and change. <a href="/scope/">What the writing covers</a>.
+				</p>
 				<p>
 					I'm William Woods, a Senior Analyst. I support organisations through technology,
 					analytics and advisory projects, helping teams improve performance, solve complex problems
@@ -166,6 +170,9 @@ const person = await personSchema();
 	}
 	.prose {
 		margin-top: var(--space-6);
+	}
+	.identity {
+		color: var(--ink-soft);
 	}
 	.connect {
 		margin-top: var(--space-4);

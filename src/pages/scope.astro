@@ -1,0 +1,95 @@
+---
+// What the site covers, who it is for and how the writing is sourced. Written in plain
+// prose so it can be quoted, and linked from the Writing hub and the About page.
+import { LINKEDIN_URL, SITE_TITLE, SUBSTACK_URL } from '../consts';
+import { topics, topicSlugs } from '../data/topics';
+import Base from '../layouts/Base.astro';
+import { PERSON_ID, SITE_ORIGIN, websiteSchema } from '../lib/person';
+
+const description =
+	'What William Woods writes about, who it is for and how it is sourced. Analysis of how UK defence organisations buy, staff, lead and change.';
+---
+
+<Base
+	title={`What I write about | ${SITE_TITLE}`}
+	description={description}
+	jsonLd={[
+		websiteSchema,
+		{
+			'@type': 'AboutPage',
+			'@id': `${SITE_ORIGIN}/scope/#page`,
+			url: `${SITE_ORIGIN}/scope/`,
+			name: 'What I write about',
+			description,
+			author: { '@id': PERSON_ID },
+			isPartOf: { '@id': websiteSchema['@id'] },
+		},
+	]}
+>
+	<h1>What I write about</h1>
+	<div class="prose" data-link-location="scope_body">
+		<p class="lede">
+			I write about how UK defence organisations buy, staff, lead and change. Most posts start with a news story
+			or a public report and ask an organisational question of it. Why did a programme slip? Why did a good idea
+			stall between trial and service? How did a rule or a target change what people did?
+		</p>
+
+		<h2>Topics</h2>
+		<ul>
+			{
+				topicSlugs.map((slug) => (
+					<li>
+						<a href={`/blog/topics/${slug}/`}>{topics[slug].name}</a>
+						<span class="topic-desc">{topics[slug].description}</span>
+					</li>
+				))
+			}
+		</ul>
+		<p>Everything is listed, newest first, on the <a href="/blog/">Writing</a> page.</p>
+
+		<h2>Who it is for</h2>
+		<p>
+			It's for anyone who wants an organisational reading of defence news. That includes people working in or
+			around the Ministry of Defence and the armed forces, suppliers and their teams, analysts, students and
+			policy readers. You don't need a defence background, because I explain the terms as I go.
+		</p>
+
+		<h2>How the writing is sourced</h2>
+		<p>
+			Each post starts from public material. That means government publications, National Audit Office and
+			parliamentary reports, company announcements and defence news such as UK Defence Journal. I link the
+			sources so you can check them, and where I draw on organisational research I cite the paper. Posts are
+			dated, and a post that changes after publication carries an updated date.
+		</p>
+
+		<h2>What this is not</h2>
+		<p>
+			This is personal writing and my personal analysis. Views are my own and don't represent any employer or
+			client.
+		</p>
+
+		<h2>Following the writing</h2>
+		<p>
+			New posts appear here first and are copied to <a href={SUBSTACK_URL}>Substack</a>. For more about me, see
+			the <a href="/about/">About</a> page, email <a href="mailto:hello@wgwoods.co.uk">hello@wgwoods.co.uk</a> or
+			connect with me on <a href={LINKEDIN_URL}>LinkedIn</a>.
+		</p>
+	</div>
+</Base>
+
+<style>
+	.prose {
+		margin-top: var(--space-8);
+		max-width: var(--measure);
+	}
+	.lede {
+		font-size: var(--step-1);
+	}
+	h2 {
+		margin-top: var(--space-12);
+	}
+	.topic-desc {
+		display: block;
+		color: var(--ink-soft);
+	}
+</style>

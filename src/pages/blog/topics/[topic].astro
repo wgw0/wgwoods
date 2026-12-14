@@ -28,6 +28,7 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
 	title={`${name} | ${SITE_TITLE}`}
 	description={description}
 	pageType="topic"
+	crumbs={[{ name: 'Writing', href: '/blog/' }, { name }]}
 	jsonLd={[
 		websiteSchema,
 		{

@@ -18,4 +18,11 @@ export const projects: Project[] = [
 			'A machine learning model that fills in missing channel data in user journeys when people opt out of cookie tracking. It learns from complete journeys in Google BigQuery to predict the most likely channel for incomplete ones, giving more accurate attribution.',
 		url: 'https://github.com/wgw0/bq_modelling',
 	},
+	{
+		title: 'Afterburner',
+		description:
+			'A Roblox dogfighting game inspired by DCS World. It keeps the decisions that make air combat tense, with energy fighting, missiles you can defeat and a career that runs from 1970s jets to sixth-generation concepts. Built in three weeks and launched in November 2026.',
+		url: 'https://github.com/wgw0/afterburner',
+		status: 'Launched',
+	},
 ];

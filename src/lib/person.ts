@@ -20,6 +20,8 @@ export async function personSchema() {
 		jobTitle: 'Senior Analyst',
 		description:
 			'Senior Analyst writing on people, culture and organisational change, with a focus on defence and security.',
+		disambiguatingDescription:
+			'Senior Analyst who writes about procurement, people, leadership and organisational change in UK defence organisations. Author of wgwoods.co.uk.',
 		alumniOf: {
 			'@type': 'CollegeOrUniversity',
 			name: 'University of Portsmouth',
