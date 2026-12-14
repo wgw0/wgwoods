@@ -47,6 +47,11 @@ Built using principles from Anthropic's frontend-design skill, Impeccable and Ta
 Bright metallic gold gradients, gold text on white, neon accents, glass, card grids, emoji as icons,
 "→" on links, fade-in-on-scroll, stock photos of military hardware, invented stats or testimonials.
 
+Also keep small all-caps labels to a handful per page. Tiny uppercase labels with wide letter spacing are
+one of the most common marks of an AI-built site, so use them for the one or two things that earn it (the
+site name, a section label) and set repeated metadata, such as a post's topics or the breadcrumb, in sentence
+case. Count them after adding a list or a new component.
+
 ## Layout
 
 ```
