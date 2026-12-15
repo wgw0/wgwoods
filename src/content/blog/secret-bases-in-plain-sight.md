@@ -2,6 +2,7 @@
 title: 'Why can you see a nuclear base on Google Maps?'
 description: 'The fence was never the secret. What needs protecting lives in people''s routines, which makes nuclear security an organisational problem'
 pubDate: '2026-12-15'
+originalUrl: 'https://wgw0.substack.com/p/why-can-you-see-a-nuclear-base-on'
 topics: [strategy, leadership, incentives]
 ---
 
