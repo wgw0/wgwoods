@@ -1,7 +1,7 @@
 ---
 title: 'The bug people rely on'
 description: 'Software engineers have a law for the way users come to depend on accidents. Organisations have the same problem, and change programmes rarely know which accidents they are removing'
-pubDate: '2026-12-28'
+pubDate: '2026-12-24'
 topics: [theory, people]
 ---
 
