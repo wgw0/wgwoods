@@ -1,5 +1,5 @@
 ---
-title: 'The bug people rely on'
+title: 'What your change programme doesn''t know it removes'
 description: 'Software engineers have a law for the way users come to depend on accidents. Organisations have the same problem, and change programmes rarely know which accidents they are removing'
 pubDate: '2026-12-24'
 topics: [theory, people]
@@ -27,7 +27,7 @@ I'll make up an example, since I have no real case to hand and I don't want to p
 
 [G.K. Chesterton's fence](https://en.wikipedia.org/wiki/G._K._Chesterton#Chesterton's_Fence) is the older version of the point. A reformer who can't see the use of a fence should work out why it was built before taking it down. The difference with Hyrum's Law is that the fence has users who may never have thought about it either.
 
-![A metal field gate between two weathered wooden posts, with tall grass in the foreground and a lake and fields behind](../../assets/blog/the-bug-people-rely-on/field-gate-hojbjerg-denmark.jpg)
+![A metal field gate between two weathered wooden posts, with tall grass in the foreground and a lake and fields behind](../../assets/blog/what-your-change-programme-removes/field-gate-hojbjerg-denmark.jpg)
 
 *A field gate at Højbjerg, near Korsør in Denmark, in July 2013. Nothing in the photo says what it keeps in or out. Photo by Jensfoto, cropped ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)), via Wikimedia Commons.*
 
@@ -45,7 +45,7 @@ Then there is the MoD's own rulebook. Paragraph 13.76 quotes a 2006 amendment to
 
 Koppel and colleagues studied a widely used computerised order-entry system at a US teaching hospital between 2002 and 2004, surveying house staff and following them at work. They found that it [facilitated 22 types of medication error risk](https://doi.org/10.1001/jama.293.10.1197). One example is closer to my argument than the rest: antibiotic renewal notices were placed on paper charts rather than in the electronic system, and were ignored. I read that as the paper chart having done a job, and the move to the new system leaving that job with no owner.
 
-![A nurse in blue scrubs using a laptop on a wheeled hospital computer cart in a ward corridor](../../assets/blog/the-bug-people-rely-on/nurse-mobile-computer-workstation-seattle.jpg)
+![A nurse in blue scrubs using a laptop on a wheeled hospital computer cart in a ward corridor](../../assets/blog/what-your-change-programme-removes/nurse-mobile-computer-workstation-seattle.jpg)
 
 *A nurse at a mobile computer workstation on a ward at Virginia Mason Hospital, Seattle, in 2010. It is not the system Koppel studied. Photo by Wonderlane, cropped ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)), via Wikimedia Commons.*
 
@@ -55,7 +55,7 @@ The authors say plainly that they weren't comparing the system with paper, which
 
 Impact assessments usually start from the documented roles and processes, so they find documented impacts. The people who rely on an accident often can't see that they do, because it is simply how work gets done. It tends not to come up in an interview.
 
-That also changes how early friction reads. Someone who says the new arrangement doesn't work is easy to label as resistant. They may be the first person to notice a loss. I covered work by Bednar on this in [sociotechnical systems, revisited](/blog/sociotechnical-systems-revisited/). He reads workarounds as a response to a system that makes the job hard to do safely, and one of his cases is 91 community pharmacy projects where top-down technical updates undermined the quiet safety habits technicians used. This is also close to what [sociotechnical systems theory](/blog/an-introduction-to-sociotechnical/) says: the technical and social parts of an organisation change together, and a redesign that deals with only one will find out about the other afterwards.
+That also changes how early friction reads. Someone who says the new arrangement doesn't work is easy to label as resistant. They may be the first person to notice a loss. Peter Bednar, who researches informatics at Lund and Portsmouth, argues in [a recent retrospective on his Sociotechnical Toolbox](https://ceur-ws.org/Vol-4325/paper43.pdf) that workarounds are often a protective response to a system that makes it hard to do the job safely. Suppressing them, he says, forces them underground and "strips the organization of operational visibility". One of his case groups, 91 community pharmacy projects, found that top-down technical updates undermined "the quiet, implicit safety practices" technicians used to handle daily variation. That is a Hyrum's Law case in a pharmacy. The evidence is his own summary of his own fieldwork, so I'd treat it as a well-placed observation and not an independent test, and I wrote more about it in [sociotechnical systems, revisited](/blog/sociotechnical-systems-revisited/). It is also close to what [sociotechnical systems theory](/blog/an-introduction-to-sociotechnical/) says: the technical and social parts of an organisation change together, and a redesign that deals with only one will find out about the other afterwards.
 
 ## Where the analogy breaks
 
@@ -67,4 +67,4 @@ I also don't read the law as an argument for keeping everything. Some accidents 
 
 The practical lesson is in that 2006 rule. Before a significant change, JSP 815 says duty holders must "baseline the existing arrangements for critical environment and safety activities", analyse the impact and justify the changes. A baseline of what people actually do is the hard part to get right, and most programmes would be better off doing it than not. It is also a way of keeping hold of knowledge before the people who carry it move on, which I wrote about in [the organisation that forgets](/blog/the-organisation-that-forgets/).
 
-What I don't know is how you build one. The XKCD user can at least say what broke: the editor stopped working. People in an organisation often can't say what they depend on until it has gone, and asking them in advance gets answers about their job description. I'd like to know whether anyone has found a reliable way to ask a different question.
+What I don't know is how you build one. The XKCD user can at least say what broke: the editor stopped working. People in an organisation often can't say what they depend on until it has gone, and asking them in advance gets answers about their job description. Bednar's method is months of repeated interviews and observation with the people who do the job, which is a different question from asking about a role. He is also open about its limit. It needs people to describe their workarounds honestly, and in a punitive culture they can't do that safely, so he says the inquiry can't go ahead. That leaves the organisations where people don't feel able to say what they really do, and they are the ones I'd worry about most. I don't know what the equivalent is for them.
