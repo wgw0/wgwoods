@@ -4,7 +4,6 @@ description: 'Why do organisations end up thinking like the people who run them?
 pubDate: '2026-12-12'
 originalUrl: 'https://wgw0.substack.com/p/why-do-teams-think-like-their-leaders'
 topics: [leadership, theory]
-featured: true
 ---
 
 Early in *War and Peace*, Nikolai Rostov tells two fellow officers about his first battle. He sets out to describe exactly what happened, which is that his horse was shot from under him, he fell, and he ran from the French, throwing his pistol at the nearest one. What he tells them is a story about charging a French square and cutting his way in. Tolstoy says that is how people who have been in a battle usually describe it, ["as they would like it to have been"](https://www.gutenberg.org/ebooks/2600). Without noticing, Nikolai has slipped into the version of war he expected to find.
