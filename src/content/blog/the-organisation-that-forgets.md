@@ -2,6 +2,7 @@
 title: 'The organisation that forgets'
 description: 'Experience holds the reasons behind how things work, and also the habits that stop them changing'
 pubDate: '2026-12-18'
+originalUrl: 'https://wgw0.substack.com/p/the-organisation-that-forgets'
 topics: [theory, people]
 ---
 
