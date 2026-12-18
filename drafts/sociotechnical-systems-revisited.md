@@ -1,7 +1,7 @@
 ---
 title: 'Sociotechnical systems, revisited'
 description: 'A retrospective by the lecturer who taught me the subject shows what my first post left out'
-pubDate: '2026-12-21'
+pubDate: '2026-12-19'
 topics: [theory, incentives]
 ---
 

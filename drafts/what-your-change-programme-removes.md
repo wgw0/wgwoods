@@ -1,7 +1,7 @@
 ---
 title: 'What your change programme doesn''t know it removes'
 description: 'Software engineers have a law for the way users come to depend on accidents. Organisations have the same problem, and change programmes rarely know which accidents they are removing'
-pubDate: '2026-12-24'
+pubDate: '2026-12-20'
 topics: [theory, people]
 ---
 
