@@ -6,7 +6,7 @@ originalUrl: 'https://wgw0.substack.com/p/what-your-change-programme-doesnt'
 topics: [theory, people]
 ---
 
-I saw a Reddit thread about software where one comment said that when you migrate a system you also migrate its bugs, because somebody or something depends on them. Another reader pointed out that this is called Hyrum's Law, and a third linked the relevant XKCD.
+I saw a Reddit thread about software where one comment said that when you migrate a system you also migrate its bugs, because somebody or something depends on them. Another reader pointed out that this is called Hyrum's Law, and a third linked [the relevant XKCD](https://xkcd.com/1172/?utm_source=wgwoods.co.uk&utm_medium=referral&utm_campaign=what-your-change-programme-removes&utm_content=xkcd-link).
 
 I read it as a software story until I started wondering whether it works on organisations too. A new system, a new structure and a new process are all migrations. If the old arrangement had accidents that people came to depend on, a change programme would remove them without anyone deciding to.
 
