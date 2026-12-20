@@ -2,6 +2,7 @@
 title: 'What your change programme doesn''t know it removes'
 description: 'Software engineers have a law for the way users come to depend on accidents. Organisations have the same problem, and change programmes rarely know which accidents they are removing'
 pubDate: '2026-12-20'
+originalUrl: 'https://wgw0.substack.com/p/what-your-change-programme-doesnt'
 topics: [theory, people]
 ---
 
