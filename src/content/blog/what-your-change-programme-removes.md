@@ -11,7 +11,7 @@ I read it as a software story until I started wondering whether it works on orga
 
 ## What the law says
 
-[Hyrum Wright's own site](https://www.hyrumslaw.com/) gives it as: "With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody." Wright made the observation while working on large-scale changes at Google. He says on the same page that Titus Winters named it, and it appears in print in [*Software Engineering at Google*](https://abseil.io/resources/swe-book/html/ch01.html).
+[Hyrum Wright's own site](https://www.hyrumslaw.com/?utm_source=wgwoods.co.uk&utm_medium=referral&utm_campaign=what-your-change-programme-removes&utm_content=hyrums-law-link) gives it as: "With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody." Wright made the observation while working on large-scale changes at Google. He says on the same page that Titus Winters named it, and it appears in print in [*Software Engineering at Google*](https://abseil.io/resources/swe-book/html/ch01.html).
 
 The Linux kernel is the cleanest example. Its documentation on [handling regressions](https://docs.kernel.org/process/handling-regressions.html) quotes Linus Torvalds saying that "once user space depends on kernel bugs, they become features pretty much by definition". The rule that follows is that the kernel must not break existing user-space programs, even where the program was relying on something the kernel never promised.
 
