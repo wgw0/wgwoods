@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import PostList from '../components/PostList.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { HOME_META_DESCRIPTION, SITE_TITLE } from '../consts';
 import Base from '../layouts/Base.astro';
 import { personSchema, websiteSchema } from '../lib/person';
 
@@ -25,7 +25,7 @@ const firstImagePath = latest.body?.match(/!\[[^\]]*\]\(\.\.\/\.\.\/assets\/([^)
 const cardImage = latest.data.heroImage ?? (firstImagePath ? images[`../assets/${firstImagePath}`]?.default : undefined);
 ---
 
-<Base title={`${SITE_TITLE} | UK defence, people and organisational change`} description={SITE_DESCRIPTION} jsonLd={[websiteSchema, person]}>
+<Base title={`${SITE_TITLE} | UK defence, people and organisational change`} description={HOME_META_DESCRIPTION} jsonLd={[websiteSchema, person]}>
 	<section class="intro" data-link-location="home_intro">
 		<h1>I write about defence, people and how organisations change.</h1>
 		<p>
